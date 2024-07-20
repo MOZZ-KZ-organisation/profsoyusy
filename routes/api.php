@@ -30,6 +30,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/news', [NewsController::class, 'index']);
     Route::get('/news/{id}', [NewsController::class, 'show']);
+
+    Route::get('/user/applications', [UserController::class, 'applications']);
     
     /*Route::post('/sports', [SportController::class, 'store']);
     Route::put('/sports/{id}', [SportController::class, 'update']);
