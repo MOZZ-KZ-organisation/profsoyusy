@@ -28,4 +28,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function sportApplications()
+    {
+        return $this->hasMany(SportApplication::class);
+    }
 }
