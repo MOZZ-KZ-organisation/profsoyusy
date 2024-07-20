@@ -15,7 +15,7 @@ class UpdateProfileRequest extends FormRequest
     {
         return [
             'name' => 'sometimes|required|string|min:2|max:50',
-            'phone' => 'sometimes|required|string|min:10|max:15',
+            'phone' => 'sometimes|required|string|min:10|max:15|unique:users,phone,' . $this->user()->id,
             'email' => 'sometimes|required|string|email|max:30|unique:users,email,' . $this->user()->id,
         ];
     }
