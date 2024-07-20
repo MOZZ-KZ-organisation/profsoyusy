@@ -16,7 +16,7 @@ class SportRequest extends FormRequest
         return [
             'name' => 'required|string|max:100',
             'description' => 'required|string',
-            'image' => 'nullable|image|max:2048',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ];
     }
 }

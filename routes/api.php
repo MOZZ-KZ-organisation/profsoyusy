@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\SanatoriumController;
 use App\Http\Controllers\SportController;
 use App\Http\Controllers\UserController;
 
@@ -17,10 +18,20 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/sports/{id}', [SportController::class, 'show']);
     Route::post('/sports/apply', [SportController::class, 'apply']);
 
+    Route::get('/sanatoriums', [SanatoriumController::class, 'index']);
+    Route::get('/sanatoriums/{id}', [SanatoriumController::class, 'show']);
+    Route::post('/sanatoriums/apply', [SanatoriumController::class, 'apply']);
+    
     /*Route::post('/sports', [SportController::class, 'store']);
     Route::put('/sports/{id}', [SportController::class, 'update']);
     Route::delete('/sports/{id}', [SportController::class, 'destroy']);
     Route::get('/sport-applications', [SportController::class, 'applications']);
     Route::delete('/sport-applications/{id}', [SportController::class, 'destroyApplication']);
+
+    Route::post('/sanatoriums', [SanatoriumController::class, 'store']);
+    Route::put('/sanatoriums/{id}', [SanatoriumController::class, 'update']);
+    Route::delete('/sanatoriums/{id}', [SanatoriumController::class, 'destroy']);
+    Route::get('/sanatorium-applications', [SanatoriumController::class, 'applications']);
+    Route::delete('/sanatorium-applications/{id}', [SanatoriumController::class, 'destroyApplication']);
     */
 });

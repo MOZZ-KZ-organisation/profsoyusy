@@ -70,7 +70,7 @@ class SportController extends Controller
             'description' => $request->description,
             'image_path' => $path ? Storage::url($path) : $sport->image_path,
         ]);
-        return new SportResource($sport);
+        return response()->json(['message' => 'Sport updated successfully'], 201);
     }
 
     public function destroy($id)
