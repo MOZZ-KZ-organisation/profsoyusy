@@ -33,4 +33,14 @@ class User extends Authenticatable
     {
         return $this->hasMany(SportApplication::class);
     }
+
+    public function sanatoriumApplications()
+    {
+        return $this->hasMany(SanatoriumApplication::class);
+    }
+
+    public function touristSpotApplications()
+    {
+        return $this->hasMany(TouristSpotApplication::class);
+    }
 }

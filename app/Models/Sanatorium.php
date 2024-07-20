@@ -13,4 +13,9 @@ class Sanatorium extends Model
         'description',
         'image_path',
     ];
+
+    public function applications()
+    {
+        return $this->hasMany(SanatoriumApplication::class);
+    }
 }

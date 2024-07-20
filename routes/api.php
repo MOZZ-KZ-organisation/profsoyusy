@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\SanatoriumController;
 use App\Http\Controllers\SportController;
+use App\Http\Controllers\TouristSpotController;
 use App\Http\Controllers\UserController;
 
 Route::post('/register', [AuthController::class, 'register']);
@@ -21,6 +22,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/sanatoriums', [SanatoriumController::class, 'index']);
     Route::get('/sanatoriums/{id}', [SanatoriumController::class, 'show']);
     Route::post('/sanatoriums/apply', [SanatoriumController::class, 'apply']);
+
+    Route::get('/tourist-spots', [TouristSpotController::class, 'index']);
+    Route::get('/tourist-spots/{id}', [TouristSpotController::class, 'show']);
+    Route::post('/tourist-spots/apply', [TouristSpotController::class, 'apply']);
     
     /*Route::post('/sports', [SportController::class, 'store']);
     Route::put('/sports/{id}', [SportController::class, 'update']);
@@ -33,5 +38,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/sanatoriums/{id}', [SanatoriumController::class, 'destroy']);
     Route::get('/sanatorium-applications', [SanatoriumController::class, 'applications']);
     Route::delete('/sanatorium-applications/{id}', [SanatoriumController::class, 'destroyApplication']);
+
+    Route::post('/tourist-spots', [TouristSpotController::class, 'store']);
+    Route::put('/tourist-spots/{id}', [TouristSpotController::class, 'update']);
+    Route::delete('/tourist-spots/{id}', [TouristSpotController::class, 'destroy']);
+    Route::get('/tourist-spot-applications', [TouristSpotController::class, 'applications']);
+    Route::delete('/tourist-spot-applications/{id}', [TouristSpotController::class, 'destroyApplication']);
     */
 });
