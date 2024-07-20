@@ -13,8 +13,8 @@ class AuthController extends Controller
 {
     public function register(RegisterRequest $request)
     {
-        $user = User::create($request->validated());
-        return new UserResource($user);
+        User::create($request->validated());
+        return response()->json(['message' => 'User created successfully'], 201);
     }
 
     public function login(LoginRequest $request)

@@ -1,66 +1,697 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+## Настройка переменных окружения
+### Добавьте следующие переменные окружения и измените на необходимые значения:
+```sh
+ADMIN_PASSWORD="password"
+```
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# API Документация
 
-## About Laravel
+## Регистрация пользователя
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**POST** `/api/register`
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Пример запроса:
+```sh
+{
+    "name": "John Doe",
+    "phone": "1234567890",
+    "email": "john.doe@example.com",
+    "password": "password123"
+}
+```
+### Пример ответа:
+```sh
+{
+    "message": "User created successfully"
+}
+```
+### Ответ при ошибке (например, если email уже существует):
+```sh
+{
+    "message": "The phone has already been taken.",
+    "errors": {
+        "phone": [
+            "The phone has already been taken."
+        ]
+    }
+}
+```
+## Логин пользователя
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**POST** `/api/login`
 
-## Learning Laravel
+### Пример запроса:
+```sh
+{
+    "phone": "1234567890",
+    "password": "password"
+}
+```
+### Пример ответа:
+```sh
+{
+    "token": "1|U8zKF6mTm3TiBpeM1s1Z2B8SRhcJY4GoCNeFqfM13c17d07a"
+}
+```
+## Логаут пользователя
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+**POST** `/api/logout`
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### Заголовки
+- `Authorization`: `Bearer token`
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Пример ответа:
+```sh
+{
+    "message": "User logged out successfully"
+}
+```
 
-## Laravel Sponsors
+## Просмотр профиля пользователя
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+**GET** `/api/user/profile`
+### Заголовки
+- `Authorization`: `Bearer token`
 
-### Premium Partners
+### Пример ответа:
+```sh
+{
+    "id": 1,
+    "name": "John Doe",
+    "phone": "1234567890",
+    "email": "john.doe@example.com"
+}
+```
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+## Обновление профиля пользователя
 
-## Contributing
+**PUT** `/api/user/profile`
+### Заголовки
+- `Authorization`: `Bearer token`
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Пример запроса:
+```sh
+{
+    "name": "John Smith",
+    "phone": "0987654321",
+    "email": "john.smith@example.com"
+}
+```
+### Пример ответа:
+```sh
+{
+    "message": "Profile updated successfully"
+}
+```
 
-## Code of Conduct
+## Список видов спорта
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+**GET** `/api/sports`
+### Заголовки
+- `Authorization`: `Bearer token`
 
-## Security Vulnerabilities
+### Пример ответа:
+```sh
+[
+    {
+        "id": 1,
+        "name": "Football",
+        "description": "A popular team sport played worldwide.",
+        "image_path": "http://example.com/images/football.jpg"
+    },
+    {
+        "id": 2,
+        "name": "Basketball",
+        "description": "A fast-paced game played on a rectangular court.",
+        "image_path": "http://example.com/images/basketball.jpg"
+    }
+]
+```
+## Просмотр вида спорта
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+**GET** `/api/sports/{id}`
+### Заголовки
+- `Authorization`: `Bearer token`
 
-## License
+### Пример ответа:
+```sh
+{
+    "id": 1,
+    "name": "Football",
+    "description": "A popular team sport played worldwide.",
+    "image_path": "http://example.com/images/football.jpg"
+}
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Заявка на участие в виде спорта
+
+**POST** `/api/sports/apply`
+### Заголовки
+- `Authorization`: `Bearer token`
+
+### Пример запроса:
+```sh
+{
+    "sport_id": 1
+}
+```
+### Пример ответа:
+```sh
+{
+    "message": "Application submitted successfully"
+}
+```
+
+## Список санаториев
+
+**GET** `/api/sanatoriums`
+### Заголовки
+- `Authorization`: `Bearer token`
+
+### Пример ответа:
+```sh
+[
+    {
+        "id": 1,
+        "name": "Sanatorium A",
+        "description": "A relaxing place with great facilities.",
+        "image_path": "http://example.com/images/sanatorium_a.jpg"
+    },
+    {
+        "id": 2,
+        "name": "Sanatorium B",
+        "description": "A rejuvenating retreat in the mountains.",
+        "image_path": "http://example.com/images/sanatorium_b.jpg"
+    }
+]
+```
+## Просмотр санатория
+
+**GET** `/api/sanatoriums/{id}`
+### Заголовки
+- `Authorization`: `Bearer token`
+
+### Пример ответа:
+```sh
+{
+    "id": 1,
+    "name": "Sanatorium A",
+    "description": "A relaxing place with great facilities.",
+    "image_path": "http://example.com/images/sanatorium_a.jpg"
+}
+```
+
+## Заявка на посещение санатория
+
+**POST** `/api/sanatoriums/apply`
+### Заголовки
+- `Authorization`: `Bearer token`
+
+### Пример запроса:
+```sh
+{
+    "sanatorium_id": 1
+}
+```
+### Пример ответа:
+```sh
+{
+    "message": "Application submitted successfully"
+}
+```
+
+## Список туристических мест
+
+**GET** `/api/tourist-spots`
+### Заголовки
+- `Authorization`: `Bearer token`
+
+### Пример ответа:
+```sh
+[
+    {
+        "id": 1,
+        "name": "Tourist Spot A",
+        "description": "A beautiful location with stunning views.",
+        "image_path": "http://example.com/images/tourist_spot_a.jpg"
+    },
+    {
+        "id": 2,
+        "name": "Tourist Spot B",
+        "description": "An historic site with rich cultural heritage.",
+        "image_path": "http://example.com/images/tourist_spot_b.jpg"
+    }
+]
+```
+## Просмотр туристического места
+
+**GET** `/api/tourist-spots/{id}`
+### Заголовки
+- `Authorization`: `Bearer token`
+
+### Пример ответа:
+```sh
+{
+    "id": 1,
+    "name": "Tourist Spot A",
+    "description": "A beautiful location with stunning views.",
+    "image_path": "http://example.com/images/tourist_spot_a.jpg"
+}
+```
+
+## Заявка на посещение туристического места
+
+**POST** `/api/tourist-spots/apply`
+### Заголовки
+- `Authorization`: `Bearer token`
+
+### Пример запроса:
+```sh
+{
+    "tourist_spot_id": 1
+}
+```
+### Пример ответа:
+```sh
+{
+    "message": "Application submitted successfully"
+}
+```
+
+## Получение заявок пользователя
+
+**GET** `/api/user/applications`
+### Заголовки
+- `Authorization`: `Bearer token`
+
+### Пример ответа:
+```sh
+{
+    "sanatorium_applications": [
+        {
+            "id": 1,
+            "user": {
+                "id": 1,
+                "name": "John Doe",
+                "phone": "1234567890",
+                "email": "john.doe@example.com"
+            },
+            "sanatorium": {
+                "id": 1,
+                "name": "Sanatorium A",
+                "description": "A relaxing place with great facilities.",
+                "image_path": "http://example.com/images/sanatorium_a.jpg"
+            }
+        }
+    ],
+    "sport_applications": [
+        {
+            "id": 1,
+            "user": {
+                "id": 1,
+                "name": "John Doe",
+                "phone": "1234567890",
+                "email": "john.doe@example.com"
+            },
+            "sport": {
+                "id": 1,
+                "name": "Football Match",
+                "description": "A thrilling football match.",
+                "image_path": "http://example.com/images/football_match.jpg"
+            }
+        }
+    ],
+    "tourist_spot_applications": [
+        {
+            "id": 1,
+            "user": {
+                "id": 1,
+                "name": "John Doe",
+                "phone": "1234567890",
+                "email": "john.doe@example.com"
+            },
+            "tourist_spot": {
+                "id": 1,
+                "name": "Historical Monument",
+                "description": "A beautiful historical monument.",
+                "image_path": "http://example.com/images/historical_monument.jpg"
+            }
+        }
+    ]
+}
+```
+## Получение списка новостей
+
+**GET** `/api/news`
+### Заголовки
+- `Authorization`: `Bearer token`
+
+### Пример ответа:
+```sh
+[
+    {
+        "id": 1,
+        "title": "Новость 1",
+        "content": "Содержание новости 1"
+    },
+    {
+        "id": 2,
+        "title": "Новость 2",
+        "content": "Содержание новости 2"
+    }
+]
+```
+## Получение одной новости по ID
+
+**GET** `/api/news/{id}`
+### Заголовки
+- `Authorization`: `Bearer token`
+
+### Пример ответа:
+```sh
+{
+    "id": 1,
+    "title": "Новость 1",
+    "content": "Содержание новости 1"
+}
+```
+## Авторизация администратора
+
+**POST** `/api/admin/login`
+
+### Пример запроса:
+```sh
+{
+    "password": "password"
+}
+```
+### Пример ответа:
+```sh
+{
+    "token": "1|U8zKF6mTm3TiBpeM1s1Z2B8SRhcJY4GoCNeFqfM13c17d07a"
+}
+```
+## Создание вида спорта
+
+**POST** `/api/sports`
+### Заголовки (токен админа)
+- `Authorization`: `Bearer token`
+
+### Пример запроса:
+```sh
+{
+  "name": "Football",
+  "description": "A team sport played with a round ball",
+  "image": "<file>"  // Здесь отправляете файл 
+}
+```
+
+### Пример ответа:
+```sh
+{
+    "message": "Sport created successfully"
+}
+```
+## Обновление вида спорта
+
+**PUT** `/api/sports/{id}`
+### Заголовки (токен админа)
+- `Authorization`: `Bearer token`
+
+### Пример запроса:
+```sh
+{
+  "name": "Football",
+  "description": "A team sport played with a round ball",
+  "image": "<file>"  // Здесь отправляете файл 
+}
+```
+
+### Пример ответа:
+```sh
+{
+    "message": "Sport updated successfully"
+}
+```
+## Удаление спорта
+
+**DELETE** `/api/sports/{id}`
+### Заголовки (токен админа)
+- `Authorization`: `Bearer token`
+
+## Получение всех заявок на спорт
+
+**GET** `/api/sport-applications`
+### Заголовки (токен админа)
+- `Authorization`: `Bearer token`
+
+### Пример ответа:
+```sh
+[
+    {
+        "id": 1,
+        "user": {
+            "id": 1,
+            "name": "John Doe",
+            "phone": "1234567890",
+            "email": "john.doe@example.com"
+        },
+        "sport": {
+            "id": 1,
+            "name": "Football",
+            "description": "A team sport played with a round ball",
+            "image_path": "http://example.com/storage/images/football.jpg"
+        }
+    }
+]
+```
+## Удаление заявки на спорт
+
+**DELETE** `/api/sport-applications/{id}`
+### Заголовки (токен админа)
+- `Authorization`: `Bearer token`
+
+### Пример ответа:
+```sh
+{
+    "message": "Application deleted successfully"
+}
+```
+## Создание санатория
+
+**POST** `/api/sanatoriums`
+### Заголовки (токен админа)
+- `Authorization`: `Bearer token`
+
+### Пример запроса:
+```sh
+{
+  "name": "Sanatorium A",
+  "description": "A relaxing place with great facilities.",
+  "image": "<file>"  // Здесь отправляете файл 
+}
+```
+
+### Пример ответа:
+```sh
+{
+    "message": "Sanatorium created successfully"
+}
+```
+## Обновление санатория
+
+**PUT** `/api/sanatoriums/{id}`
+### Заголовки (токен админа)
+- `Authorization`: `Bearer token`
+
+### Пример запроса:
+```sh
+{
+  "name": "Sanatorium A",
+  "description": "A relaxing place with great facilities.",
+  "image": "<file>"  // Здесь отправляете файл 
+}
+```
+
+### Пример ответа:
+```sh
+{
+    "message": "Sanatorium updated successfully"
+}
+```
+## Удаление санатория
+
+**DELETE** `/api/sanatoriums/{id}`
+### Заголовки (токен админа)
+- `Authorization`: `Bearer token`
+
+## Получение всех заявок на санатории
+
+**GET** `/api/sanatorium-applications`
+### Заголовки (токен админа)
+- `Authorization`: `Bearer token`
+
+### Пример ответа:
+```sh
+[
+    {
+        "id": 1,
+        "user": {
+            "id": 1,
+            "name": "John Doe",
+            "phone": "1234567890",
+            "email": "john.doe@example.com"
+        },
+        "sanatorium": {
+            "id": 1,
+            "name": "Sunny Spa",
+            "description": "A relaxing spa with beautiful views",
+            "image_path": "http://example.com/storage/images/sunny_spa.jpg"
+        }
+    }
+]
+```
+## Удаление заявки на санаторий
+
+**DELETE** `/api/sanatorium-applications/{id}`
+### Заголовки (токен админа)
+- `Authorization`: `Bearer token`
+
+### Пример ответа:
+```sh
+{
+    "message": "Application deleted successfully"
+}
+```
+
+## Создание туристического места
+
+**POST** `/api/tourist-spots`
+### Заголовки (токен админа)
+- `Authorization`: `Bearer token`
+
+### Пример запроса:
+```sh
+{
+  "name": "Tourist Spot A",
+  "description": "A beautiful location with stunning views.",
+  "image": "<file>"  // Здесь отправляете файл 
+}
+```
+
+### Пример ответа:
+```sh
+{
+    "message": "Tourist spot created successfully"
+}
+```
+## Обновление туристического места
+
+**PUT** `/api/tourist-spots/{id}`
+### Заголовки (токен админа)
+- `Authorization`: `Bearer token`
+
+### Пример запроса:
+```sh
+{
+  "name": "Tourist Spot A",
+  "description": "A beautiful location with stunning views.",
+  "image": "<file>"  // Здесь отправляете файл 
+}
+```
+
+### Пример ответа:
+```sh
+{
+    "message": "Tourist spot updated successfully"
+}
+```
+## Удаление туристического места
+
+**DELETE** `/api/tourist-spots/{id}`
+### Заголовки (токен админа)
+- `Authorization`: `Bearer token`
+
+## Получение всех заявок на туристические места
+
+**GET** `/api/tourist-spot-applications`
+### Заголовки (токен админа)
+- `Authorization`: `Bearer token`
+
+### Пример ответа:
+```sh
+[
+    {
+        "id": 1,
+        "user": {
+            "id": 1,
+            "name": "Jane Doe",
+            "phone": "0987654321",
+            "email": "jane.doe@example.com"
+        },
+        "tourist_spot": {
+            "id": 1,
+            "name": "Grand Canyon",
+            "description": "A massive canyon carved by the Colorado River",
+            "image_path": "http://example.com/storage/images/grand_canyon.jpg"
+        }
+    }
+]
+```
+## Удаление заявки на туристическое место
+
+**DELETE** `/api/tourist-spot-applications/{id}`
+### Заголовки (токен админа)
+- `Authorization`: `Bearer token`
+
+### Пример ответа:
+```sh
+{
+    "message": "Application deleted successfully"
+}
+```
+## Создание новости
+
+**POST** `/api/news`
+### Заголовки (токен админа)
+- `Authorization`: `Bearer token`
+
+### Пример запроса:
+```sh
+{
+  "title": "Breaking News: New API Released",
+  "content": "We are excited to announce the release of our new API, which includes several new features and improvements."
+}
+```
+
+### Пример ответа:
+```sh
+{
+    "message": "News created successfully"
+}
+```
+## Обновление новости
+
+**PUT** `/api/news/{id}`
+### Заголовки (токен админа)
+- `Authorization`: `Bearer token`
+
+### Пример запроса:
+```sh
+{
+  "title": "Breaking News: New API Released",
+  "content": "We are excited to announce the release of our new API, which includes several new features and improvements."
+}
+```
+
+### Пример ответа:
+```sh
+{
+    "message": "News updated successfully"
+}
+```
+## Удаление новости
+
+**DELETE** `/api/news/{id}`
+### Заголовки (токен админа)
+- `Authorization`: `Bearer token`
