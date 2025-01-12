@@ -24,72 +24,78 @@ class SanatoriumController extends Controller
     {
         $sanatorium = Sanatorium::find($id);
         if (is_null($sanatorium)) {
-            return response()->json(['message' => 'Sanatorium not found'], 404);
+            return response()->json(['message' => 'NOT_FOUND'], 404);
         }
         return new SanatoriumResource($sanatorium);
     }
 
     public function store(SanatoriumRequest $request)
     {
-        $path = null;
-        if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('images', 'public');
+        $sanatorium = Sanatorium::create($request->validated());
+        if ($request->hasFile('media')) {
+            foreach ($request->media as $file) {
+                $filePath = $file->store('sanatorium_media', 'public');  
+                $sanatorium->media()->create(['file_path' => $filePath]);
+            }
         }
-        Sanatorium::create([
-            'name' => $request->name,
-            'description' => $request->description,
-            'image_path' => $path ? Storage::url($path) : null,
-        ]);
-        return response()->json(['message' => 'Sanatorium created successfully'], 201);
+        return new SanatoriumResource($sanatorium);
     }
 
     public function update(SanatoriumRequest $request, $id)
     {
         $sanatorium = Sanatorium::find($id);
         if (is_null($sanatorium)) {
-            return response()->json(['message' => 'Sanatorium not found'], 404);
+            return response()->json(['message' => 'NOT_FOUND'], 404);
         }
-        $path = $sanatorium->image_path;
-        if ($request->hasFile('image')) {
-            if ($path) {
-                Storage::disk('public')->delete(str_replace('/storage/', '', $path));
+        if ($request->hasFile('media')) {
+            $sanatorium->media->each(function ($media) {
+                Storage::disk('public')->delete($media->file_path);
+                $media->delete();
+            });
+            foreach ($request->media as $file) {
+                $filePath = $file->store('sports_media', 'public'); 
+                $sanatorium->media()->create(['file_path' => $filePath]);
             }
-            $path = $request->file('image')->store('images', 'public');
+            $sanatorium->load('media');
         }
         $sanatorium->update([
             'name' => $request->name,
             'description' => $request->description,
-            'image_path' => $path ? Storage::url($path) : $sanatorium->image_path,
         ]);
-        return response()->json(['message' => 'Sanatorium updated successfully'], 201);
+        return new SanatoriumResource($sanatorium);
     }
 
     public function destroy($id)
     {
         $sanatorium = Sanatorium::find($id);
         if (is_null($sanatorium)) {
-            return response()->json(['message' => 'Sanatorium not found'], 404);
+            return response()->json(['message' => 'NOT_FOUND'], 404);
         }
-        if ($sanatorium->image_path) {
-            Storage::disk('public')->delete(str_replace('/storage/', '', $sanatorium->image_path));
-        }
+        $sanatorium->media->each(function ($media) {
+            Storage::disk('public')->delete($media->file_path);
+            $media->delete();
+        });
         $sanatorium->delete();
         return response()->json(null, 204);
     }
 
     public function apply(SanatoriumApplicationRequest $request)
     {
-        SanatoriumApplication::create([
-            'user_id' => Auth::id(),
-            'sanatorium_id' => $request->sanatorium_id,
-        ]);
-        return response()->json(['message' => 'Application submitted successfully'], 201);
+        $data = $request->validated();
+        $data['user_id'] = auth()->id();
+        $application = SanatoriumApplication::create($data);
+        return new SanatoriumApplicationResource($application);
     }
 
     public function applications()
     {
-        $applications = SanatoriumApplication::with('user', 'sanatorium')->get();
+        $applications = SanatoriumApplication::with('user', 'subdivision', 'sanatorium')->get();
         return SanatoriumApplicationResource::collection($applications);
+    }
+
+    public function showApplication(SanatoriumApplication $application)
+    {
+        return new SanatoriumApplicationResource($application);
     }
 
     public function destroyApplication($id)

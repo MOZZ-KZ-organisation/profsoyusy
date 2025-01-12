@@ -11,7 +11,12 @@ return new class extends Migration
         Schema::create('sanatorium_applications', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->foreignId('sanatorium_id')->constrained()->onDelete('cascade');
+            $table->foreignId('subdivision_id')->constrained()->onDelete('cascade');
+            $table->date('birth_date');
+            $table->date('planned_date');
+            $table->integer('days')->default(7); 
+            $table->string('diagnosis');        
+            $table->foreignId('sanatorium_id')->constrained('sanatoria')->onDelete('cascade');
             $table->timestamps();
         });
     }

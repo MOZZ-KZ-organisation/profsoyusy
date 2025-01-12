@@ -2,22 +2,30 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\SportType;
+use App\Models\Subdivision;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        /*$subdivisions = [
+            ['name' => 'Цех №1- ПППН, 81 подразделение'],
+            ['name' => 'Цех №2- ПППН, 84 подразделение'],
+            ['name' => 'Цех №3- ПППН, 82 подразделение'],
+            ['name' => 'Цех №4- ПППН, 89 подразделение'],
+        ];
+        foreach ($subdivisions as $subdivision) {
+            Subdivision::create($subdivision);
+        }*/
+        $sports = [
+            'Настольный теннис', 'Армрестлинг', 'Легкая атлетика',
+            'Тогыз кумалак', 'Шахматы', 'Асык ату', 'Аркан тарту',
+            'Плавание', 'Баскетбол', 'Волейбол', 'Футбол', 'Киберспорт',
+        ];
+        foreach ($sports as $sport) {
+            SportType::create(['name' => $sport]);
+        }
     }
 }

@@ -16,16 +16,10 @@ class RegisterRequest extends FormRequest
     {
         return [
             'name' => 'required|string|min:2|max:50',
+            'employee_number' => 'required|string|unique:users|max:50',
             'phone' => 'required|string|min:10|max:15|unique:users',
             'email' => 'required|string|email|max:50|unique:users',
-            'password' => 'required|string|min:8',
+            'password' => 'required|string|min:8|confirmed',
         ];
-    }
-
-    protected function prepareForValidation()
-    {
-        $this->merge([
-            'password' => Hash::make($this->password),
-        ]);
     }
 }

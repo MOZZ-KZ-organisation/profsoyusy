@@ -13,7 +13,12 @@ class TouristSpotResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'description' => $this->description,
-            'image_path' => $this->image_path ? url($this->image_path) : null,
+            'media' => $this->media->map(function ($media) {
+                return [
+                    'id' => $media->id,
+                    'file_path' => url('storage/' . $media->file_path)
+                ];
+            }),
         ];
     }
 }

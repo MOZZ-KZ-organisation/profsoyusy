@@ -6,6 +6,7 @@ use App\Http\Requests\NewsRequest;
 use App\Http\Resources\NewsResource;
 use App\Models\News;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class NewsController extends Controller
 {
@@ -15,38 +16,88 @@ class NewsController extends Controller
         return NewsResource::collection($news);
     }
 
+    public function getNews(Request $request)
+    {
+        $query = News::published();
+        if ($request->has('search')) {
+            $query->where('title', 'like', '%' . $request->search . '%')
+                ->orWhere('description', 'like', '%' . $request->search . '%');
+        }
+        if ($request->has('tags')) {
+            $tags = explode(',', $request->tags);  
+            $query->whereJsonContains('tags', $tags);
+        }
+        $news = $query->latest()->get(); 
+        return NewsResource::collection($news);
+    }
+
     public function show($id)
     {
         $news = News::find($id);
         if (is_null($news)) {
-            return response()->json(['message' => 'News not found'], 404);
+            return response()->json(['message' => 'NOT_FOUND'], 404);
         }
+        $news->increment('views_count');
         return new NewsResource($news);
     }
 
     public function store(NewsRequest $request)
     {
         News::create($request->validated());
-        return response()->json(['message' => 'News created successfully'], 201);
+        return response()->json(['message' => 'CREATED'], 201);
     }
 
     public function update(NewsRequest $request, $id)
     {
         $news = News::find($id);
         if (is_null($news)) {
-            return response()->json(['message' => 'News not found'], 404);
+            return response()->json(['message' => 'NOT_FOUND'], 404);
         }
         $news->update($request->validated());
-        return response()->json(['message' => 'News updated successfully'], 201);
+        return response()->json(['message' => 'UPDATED'], 201);
     }
 
     public function destroy($id)
     {
         $news = News::find($id);
         if (is_null($news)) {
-            return response()->json(['message' => 'News not found'], 404);
+            return response()->json(['message' => 'NOT_FOUND'], 404);
         }
         $news->delete();
         return response()->json(null, 204);
+    }
+
+    public function like($id)
+    {
+        $news = News::findOrFail($id);
+        $user = auth()->user();
+        if ($news->likes()->where('user_id', $user->id)->exists()) {
+            return response()->json(['message' => 'Вы уже поставили лайк.'], 400);
+        }        
+        $news->likes()->attach($user->id);
+        $news->increment('likes_count');
+        return new NewsResource($news);
+    }
+
+    public function unlike($id, Request $request)
+    {
+        $user = $request->user();
+        $news = News::findOrFail($id);
+        if ($news->likes()->where('user_id', $user->id)->exists()) {
+            $news->likes()->detach($user->id);
+            $news->decrement('likes_count');  
+            return new NewsResource($news);
+        }
+        return response()->json(['message' => 'Вы не ставили лайк.'], 400);
+    }
+    
+    public function getTags()
+    {
+        $tags = DB::table('news')->pluck('tags')
+                ->map(function ($tagsString) {
+                    $decodedTags = json_decode($tagsString);
+                    return $decodedTags ?: [];        
+                })->flatten()->unique() ->values(); 
+        return response()->json(['data' => $tags]);
     }
 }

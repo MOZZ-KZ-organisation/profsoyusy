@@ -10,9 +10,13 @@ class Sanatorium extends Model
     use HasFactory;
     protected $fillable = [
         'name',
-        'description',
-        'image_path',
+        'description'
     ];
+
+    public function media()
+    {
+        return $this->hasMany(SanatoriumMedia::class);
+    }
 
     public function applications()
     {

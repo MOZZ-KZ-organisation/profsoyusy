@@ -10,7 +10,16 @@ class SportApplication extends Model
     use HasFactory;
     protected $fillable = [
         'user_id',
-        'sport_id',
+        'subdivision_id',
+        'sport_type_id',
+        'birth_date',
+        'height',
+        'weight',
+        'previous_sport',
+        'years_experience',
+        'months_experience',
+        'start_age',
+        'achievements',
     ];
 
     public function user()
@@ -18,8 +27,13 @@ class SportApplication extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function sport()
+    public function subdivision()
     {
-        return $this->belongsTo(Sport::class);
+        return $this->belongsTo(Subdivision::class);
+    }
+
+    public function sportType()
+    {
+        return $this->belongsTo(SportType::class);
     }
 }

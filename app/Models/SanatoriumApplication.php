@@ -10,6 +10,11 @@ class SanatoriumApplication extends Model
     use HasFactory;
     protected $fillable = [
         'user_id',
+        'subdivision_id',
+        'birth_date',
+        'planned_date',
+        'days',
+        'diagnosis',
         'sanatorium_id',
     ];
 
@@ -18,6 +23,11 @@ class SanatoriumApplication extends Model
         return $this->belongsTo(User::class);
     }
 
+    public function subdivision()
+    {
+        return $this->belongsTo(Subdivision::class);
+    }
+    
     public function sanatorium()
     {
         return $this->belongsTo(Sanatorium::class);

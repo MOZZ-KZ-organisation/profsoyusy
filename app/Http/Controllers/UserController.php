@@ -26,20 +26,20 @@ class UserController extends Controller
             return response()->json(['error' => 'Unauthorized'], 401);
         }
         $user->update($request->validated());
-        return response()->json(['message' => 'Profile updated successfully']);
+        return new UserResource($user);
     }
 
-    public function applications(Request $request)
-    {
-        $user = Auth::user();
-        $sanatoriumApplications = SanatoriumApplication::where('user_id', $user->id)->with('sanatorium')->get();
-        $sportApplications = SportApplication::where('user_id', $user->id)->with('sport')->get();
-        $touristSpotApplications = TouristSpotApplication::where('user_id', $user->id)->with('touristSpot')->get();
-        return new UserApplicationsResource((object)[
-            'sanatorium_applications' => $sanatoriumApplications,
-            'sport_applications' => $sportApplications,
-            'tourist_spot_applications' => $touristSpotApplications,
-        ]);
-    }
+    // public function applications(Request $request)
+    // {
+    //     $user = Auth::user();
+    //     $sanatoriumApplications = SanatoriumApplication::where('user_id', $user->id)->with('sanatorium')->get();
+    //     $sportApplications = SportApplication::where('user_id', $user->id)->with('sport')->get();
+    //     $touristSpotApplications = TouristSpotApplication::where('user_id', $user->id)->with('touristSpot')->get();
+    //     return new UserApplicationsResource((object)[
+    //         'sanatorium_applications' => $sanatoriumApplications,
+    //         'sport_applications' => $sportApplications,
+    //         'tourist_spot_applications' => $touristSpotApplications,
+    //     ]);
+    // }
 }
 

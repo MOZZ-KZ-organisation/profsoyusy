@@ -8,16 +8,16 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('sport_applications', function (Blueprint $table) {
+        Schema::create('stories', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
-            $table->foreignId('sport_id')->constrained('sports')->onDelete('cascade');
+            $table->string('title');
+            $table->json('media_files'); 
             $table->timestamps();
-        });
+        });        
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('sport_applications');
+        Schema::dropIfExists('stories');
     }
 };

@@ -24,72 +24,79 @@ class SportController extends Controller
     {
         $sport = Sport::find($id);
         if (is_null($sport)) {
-            return response()->json(['message' => 'Sport not found'], 404);
+            return response()->json(['message' => 'NOT_FOUND'], 404);
         }
+        $sport->increment('views_count');
         return new SportResource($sport);
-    }
-
-    public function apply(SportApplicationRequest $request)
-    {
-        SportApplication::create([
-            'user_id' => Auth::id(),
-            'sport_id' => $request->sport_id,
-        ]);
-        return response()->json(['message' => 'Application submitted successfully'], 201);
     }
 
     public function store(SportRequest $request)
     {
-        $path = null;
-        if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('images', 'public');
+        $sport = Sport::create($request->validated());
+        if ($request->hasFile('media')) {
+            foreach ($request->media as $file) {
+                $filePath = $file->store('sports_media', 'public');  
+                $sport->media()->create(['file_path' => $filePath]);
+            }
         }
-        Sport::create([
-            'name' => $request->name,
-            'description' => $request->description,
-            'image_path' => $path ? Storage::url($path) : null,
-        ]);
-        return response()->json(['message' => 'Sport created successfully'], 201);
+        return new SportResource($sport);
     }
 
     public function update(SportRequest $request, $id)
     {
         $sport = Sport::find($id);
         if (is_null($sport)) {
-            return response()->json(['message' => 'Sport not found'], 404);
+            return response()->json(['message' => 'NOT_FOUND'], 404);
         }
-        $path = $sport->image_path;
-        if ($request->hasFile('image')) {
-            if ($path) {
-                Storage::disk('public')->delete(str_replace('/storage/', '', $path));
+        if ($request->hasFile('media')) {
+            $sport->media->each(function ($media) {
+                Storage::disk('public')->delete($media->file_path);
+                $media->delete();
+            });
+            foreach ($request->media as $file) {
+                $filePath = $file->store('sports_media', 'public'); 
+                $sport->media()->create(['file_path' => $filePath]);
             }
-            $path = $request->file('image')->store('images', 'public');
+            $sport->load('media');
         }
         $sport->update([
             'name' => $request->name,
             'description' => $request->description,
-            'image_path' => $path ? Storage::url($path) : $sport->image_path,
         ]);
-        return response()->json(['message' => 'Sport updated successfully'], 201);
+        return new SportResource($sport);
     }
 
     public function destroy($id)
     {
         $sport = Sport::find($id);
         if (is_null($sport)) {
-            return response()->json(['message' => 'Sport not found'], 404);
+            return response()->json(['message' => 'NOT_FOUND'], 404);
         }
-        if ($sport->image_path) {
-            Storage::disk('public')->delete(str_replace('/storage/', '', $sport->image_path));
-        }
+        $sport->media->each(function ($media) {
+            Storage::disk('public')->delete($media->file_path);
+            $media->delete();
+        });
         $sport->delete();
         return response()->json(null, 204);
+    }
+    
+    public function apply(SportApplicationRequest $request)
+    {
+        $data = $request->validated();
+        $data['user_id'] = auth()->id();
+        $application = SportApplication::create($data);
+        return new SportApplicationResource($application);
     }
 
     public function applications()
     {
-        $applications = SportApplication::with('user', 'sport')->get();
+        $applications = SportApplication::with(['user', 'subdivision', 'sportType'])->get();
         return SportApplicationResource::collection($applications);
+    }
+
+    public function showApplication(SportApplication $application)
+    {
+        return new SportApplicationResource($application);
     }
 
     public function destroyApplication($id)
@@ -99,6 +106,30 @@ class SportController extends Controller
             return response()->json(['message' => 'Application not found'], 404);
         }
         $application->delete();
-        return response()->json(['message' => 'Application deleted successfully'], 200);
+        return response()->json(['message' => 'DELETED'], 200);
+    }
+
+    public function like($id)
+    {
+        $sport = Sport::findOrFail($id);
+        $user = auth()->user();
+        if ($sport->likes()->where('user_id', $user->id)->exists()) {
+            return response()->json(['message' => 'Вы уже поставили лайк.'], 400);
+        }        
+        $sport->likes()->attach($user->id);
+        $sport->increment('likes_count');
+        return new SportResource($sport);
+    }
+
+    public function unlike($id, Request $request)
+    {
+        $user = $request->user();
+        $sport = Sport::findOrFail($id);
+        if ($sport->likes()->where('user_id', $user->id)->exists()) {
+            $sport->likes()->detach($user->id);
+            $sport->decrement('likes_count');  
+            return new SportResource($sport);
+        }
+        return response()->json(['message' => 'Вы не ставили лайк.'], 400);
     }
 }

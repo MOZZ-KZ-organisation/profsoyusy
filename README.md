@@ -14,9 +14,11 @@ ADMIN_PASSWORD="password"
 ```sh
 {
     "name": "John Doe",
+    "employee_number": "EMP001",
+    "email": "to7zhan@gmail.com",
     "phone": "1234567890",
-    "email": "john.doe@example.com",
-    "password": "password123"
+    "password": "password",
+    "password_confirmation": "password"
 }
 ```
 ### Пример ответа:
@@ -43,8 +45,25 @@ ADMIN_PASSWORD="password"
 ### Пример запроса:
 ```sh
 {
-    "phone": "1234567890",
+    "email": "to7zhan@gmail.com",
     "password": "password"
+}
+```
+### Пример ответа:
+```sh
+{
+    "token": "1|U8zKF6mTm3TiBpeM1s1Z2B8SRhcJY4GoCNeFqfM13c17d07a"
+}
+```
+## Подтверждение кода для входа
+
+**POST** `/api/verify-code`
+
+### Пример запроса:
+```sh
+{
+    "email": "to7zhan@gmail.com",
+    "code": 1234
 }
 ```
 ### Пример ответа:

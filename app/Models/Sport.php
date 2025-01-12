@@ -12,8 +12,19 @@ class Sport extends Model
     protected $fillable = [
         'name',
         'description',
-        'image_path',
+        'likes_count',
+        'views_count',
     ];
+
+    public function media()
+    {
+        return $this->hasMany(SportMedia::class);
+    }
+
+    public function likes()
+    {
+        return $this->belongsToMany(User::class, 'sports_likes')->withTimestamps();
+    }
 
     public function applications()
     {

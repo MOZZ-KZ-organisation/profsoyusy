@@ -8,7 +8,7 @@ class SportRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     public function rules(): array
@@ -16,7 +16,8 @@ class SportRequest extends FormRequest
         return [
             'name' => 'required|string|max:100',
             'description' => 'required|string',
-            'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'media' => 'array',
+            'media.*' => 'file|mimes:jpeg,png,jpg,gif,mp4,mkv,avi,webm|max:5120',
         ];
     }
 }

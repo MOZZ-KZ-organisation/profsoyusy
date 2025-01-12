@@ -9,10 +9,24 @@ class TouristSpotApplicationResource extends JsonResource
 {
     public function toArray(Request $request): array
     {
+        $isShowRequest = $request->route()->getName() === 'tour.applications'; 
+        if ($isShowRequest) {
+            return [
+                'id' => $this->id,
+                'user' => new UserResource($this->user),
+                'subdivision' => $this->subdivision->name,
+            ];
+        }
         return [
             'id' => $this->id,
             'user' => new UserResource($this->user),
-            'tourist_spot' => new TouristSpotResource($this->touristSpot)
+            'subdivision' => $this->subdivision->name,
+            'tourist_spot' => $this->touristSpot->name,
+            'schedule' => new ArrivalScheduleResource($this->schedule),
+            'employee' => $this->employee,
+            'is_self_transport' => $this->is_self_transport,
+            'discount' => $this->discount,
+            'participants' => ApplicationParticipantResource::collection($this->whenLoaded('participants')),
         ];
     }
 }

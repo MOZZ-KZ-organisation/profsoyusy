@@ -14,8 +14,12 @@ class NewsRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title' => 'required|string|max:100',
-            'content' => 'required|string',
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+            'tags' => 'nullable|array',
+            'tags.*' => 'nullable|string',
+            'media_url' => 'nullable|url',
+            'published_at' => 'required|date|after_or_equal:today', 
         ];
     }
 }

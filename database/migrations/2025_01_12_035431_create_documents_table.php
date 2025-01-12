@@ -8,16 +8,17 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('tourist_spot_applications', function (Blueprint $table) {
+        Schema::create('documents', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->foreignId('tourist_spot_id')->constrained()->onDelete('cascade');
+            $table->string('file_path');
+            $table->string('original_name');
+            $table->text('text')->nullable();
             $table->timestamps();
-        });
+        });    
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('tourist_spot_applications');
+        Schema::dropIfExists('documents');
     }
 };
