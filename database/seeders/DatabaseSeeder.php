@@ -10,7 +10,8 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        /*$subdivisions = [
+        $this->call(VoyagerDatabaseSeeder::class);
+        $subdivisions = [
             ['name' => 'Цех №1- ПППН, 81 подразделение'],
             ['name' => 'Цех №2- ПППН, 84 подразделение'],
             ['name' => 'Цех №3- ПППН, 82 подразделение'],
@@ -18,7 +19,7 @@ class DatabaseSeeder extends Seeder
         ];
         foreach ($subdivisions as $subdivision) {
             Subdivision::create($subdivision);
-        }*/
+        }
         $sports = [
             'Настольный теннис', 'Армрестлинг', 'Легкая атлетика',
             'Тогыз кумалак', 'Шахматы', 'Асык ату', 'Аркан тарту',
