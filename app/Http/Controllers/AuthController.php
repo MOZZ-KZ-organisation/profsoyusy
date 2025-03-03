@@ -21,8 +21,9 @@ class AuthController extends Controller
 {
     public function register(RegisterRequest $request)
     {
-        User::create($request->validated());
-        $data['role_id'] = $data['role_id'] ?? 2;
+        $data = $request->validated();
+        $data['role_id'] = $data['role_id'] ?? 2; 
+        User::create($data);
         return response()->json(['message' => 'User created successfully'], 201);
     }
 
