@@ -17,7 +17,9 @@ class SportResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'description' => $this->description,
-            'images' => collect($this->images)->map(fn ($image) => url('storage/' . $image)), 
+            'images' => collect(json_decode($this->images, true))->map(function ($image) {
+                return url('storage/' . $image);
+            })->toArray(),
         ];
         if ($isShowRequest && $isNotAdmin) {
             $data['likes_count'] = $this->likes_count;
