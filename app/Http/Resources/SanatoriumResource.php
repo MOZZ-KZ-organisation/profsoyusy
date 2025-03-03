@@ -13,12 +13,9 @@ class SanatoriumResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'description' => $this->description,
-            'media' => $this->media->map(function ($media) {
-                return [
-                    'id' => $media->id,
-                    'file_path' => url('storage/' . $media->file_path)
-                ];
-            }),
+            'images' => collect(json_decode($this->images, true))->map(function ($image) {
+                return url('storage/' . $image);
+            })->toArray(),
         ];
     }
 }

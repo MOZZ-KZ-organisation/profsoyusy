@@ -10,13 +10,13 @@ class TouristSpot extends Model
     use HasFactory;
     protected $fillable = [
         'name',
-        'description'
+        'description',
+        'images'
     ];
 
-    public function media()
-    {
-        return $this->hasMany(TouristSpotMedia::class);
-    }
+    protected $casts = [
+        'images' => 'array', 
+    ];
 
     public function applications()
     {

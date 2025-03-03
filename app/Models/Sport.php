@@ -16,15 +16,10 @@ class Sport extends Model
         'views_count',
         'images'
     ];
-    
+
     protected $casts = [
         'images' => 'array', 
     ];
-
-    public function media()
-    {
-        return $this->hasMany(SportMedia::class);
-    }
 
     public function likes()
     {
