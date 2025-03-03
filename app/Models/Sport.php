@@ -14,6 +14,11 @@ class Sport extends Model
         'description',
         'likes_count',
         'views_count',
+        'images'
+    ];
+    
+    protected $casts = [
+        'images' => 'array', 
     ];
 
     public function media()

@@ -14,6 +14,7 @@ return new class extends Migration
             $table->text('description');
             $table->unsignedBigInteger('likes_count')->default(0);
             $table->unsignedBigInteger('views_count')->default(0);
+            $table->json('images')->nullable();
             $table->timestamps();
         });
     }
