@@ -19,6 +19,8 @@ class SurveyRequest extends FormRequest
             'questions.*.question' => 'required|string',
             'questions.*.options' => 'required|array|min:2',
             'questions.*.options.*' => 'required|string',
+            'images' => 'nullable|array',
+            'images.*' => 'image|max:2048'
         ];
     }
 }

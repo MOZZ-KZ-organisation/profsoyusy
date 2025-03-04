@@ -11,7 +11,6 @@ return new class extends Migration
         Schema::create('discounts', function (Blueprint $table) {
             $table->id();
             $table->string('file_path');
-            $table->string('original_name');
             $table->timestamps();
         });
     }

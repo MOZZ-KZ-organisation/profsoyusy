@@ -12,6 +12,7 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->json('questions'); 
+            $table->json('images')->nullable();
             $table->timestamps();
         });
     }
