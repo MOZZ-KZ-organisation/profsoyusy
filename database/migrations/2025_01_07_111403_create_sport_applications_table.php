@@ -11,8 +11,8 @@ return new class extends Migration
         Schema::create('sport_applications', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->foreignId('subdivision_id')->constrained()->onDelete('cascade');
-            $table->foreignId('sport_type_id')->constrained('sport_types')->onDelete('cascade');
+            $table->unsignedBigInteger('subdivision_id');
+            $table->unsignedBigInteger('sport_type_id');
             $table->date('birth_date');
             $table->integer('height'); 
             $table->integer('weight'); 

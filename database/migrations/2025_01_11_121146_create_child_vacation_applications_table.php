@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('child_vacation_applications', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->foreignId('subdivision_id')->constrained()->onDelete('cascade');
+            $table->unsignedBigInteger('subdivision_id');
             $table->string('second_parent_name');
             $table->string('second_parent_phone');
             $table->string('child_name');

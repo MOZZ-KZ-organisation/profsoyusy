@@ -11,9 +11,9 @@ return new class extends Migration
         Schema::create('tourist_spot_applications', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->foreignId('subdivision_id')->constrained()->onDelete('cascade');
-            $table->foreignId('tourist_spot_id')->constrained()->onDelete('cascade');
-            $table->foreignId('schedule_id')->constrained('arrival_schedules')->onDelete('cascade');
+            $table->unsignedBigInteger('subdivision_id');
+            $table->unsignedBigInteger('tourist_spot_id');
+            $table->unsignedBigInteger('schedule_id');
             $table->string('employee');
             $table->boolean('is_self_transport');
             $table->integer('discount')->nullable();

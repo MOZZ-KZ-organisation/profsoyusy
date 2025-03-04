@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('appeals', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('subdivision_id')->constrained()->cascadeOnDelete();
+            $table->unsignedBigInteger('subdivision_id');
             $table->text('message');
             $table->text('response')->nullable();
             $table->timestamps();
