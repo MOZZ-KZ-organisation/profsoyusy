@@ -15,7 +15,7 @@ return new class extends Migration
             $table->string('title');
             $table->text('text')->nullable();
             $table->boolean('is_read')->default(false);
-            $table->foreignId('appeal_id')->nullable()->constrained()->onDelete('cascade'); 
+            $table->unsignedBigInteger('appeal_id')->nullable();
             $table->timestamps();
         });
     }
