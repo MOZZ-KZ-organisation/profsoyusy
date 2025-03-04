@@ -20,7 +20,7 @@ return new class extends Migration
             $table->timestamps();
 
             $table->index('title');
-            $table->index('tags(100)');
+            $table->index('tags');
             $table->index('published_at');
         });
     }
