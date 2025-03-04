@@ -42,7 +42,7 @@ class AppealController extends Controller
             'type' => 'appeal_response',
             'data' => ['message' => 'Ваше обращение рассмотрено председателем.',
                         'appeal_id' => $appeal->id],
-        ]);    
+        ]);
         return new AppealResource($appeal);
     }
 }

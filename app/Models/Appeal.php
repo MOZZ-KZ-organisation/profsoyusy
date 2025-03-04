@@ -24,4 +24,19 @@ class Appeal extends Model
     {
         return $this->belongsTo(Subdivision::class);
     }
+    
+    public static function boot()
+    {
+        parent::boot();
+        static::updated(function ($request) {
+            if ($request->isDirty('response') && $request->response) {
+                Notification::create([
+                    'user_id' => $request->user_id,
+                    'type' => 'appeal_response',
+                    'title' => 'Ваше обращение рассмотрено председателем.',
+                    'appeal_id' => $request->id,
+                ]);
+            }
+        });
+    }
 }

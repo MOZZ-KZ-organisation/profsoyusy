@@ -11,12 +11,13 @@ class Notification extends Model
     protected $fillable = [
         'user_id',
         'type',
-        'data',
+        'title',
+        'text',
         'is_read',
+        'appeal_id',
     ];
 
     protected $casts = [
-        'data' => 'array',
         'is_read' => 'boolean',
     ];
 

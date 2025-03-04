@@ -11,9 +11,11 @@ return new class extends Migration
         Schema::create('notifications', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->nullable()->constrained()->onDelete('cascade'); 
-            $table->string('type');
-            $table->text('data');
+            $table->string('type')->default('general');
+            $table->string('title');
+            $table->text('text')->nullable();
             $table->boolean('is_read')->default(false);
+            $table->foreignId('appeal_id')->nullable()->constrained()->onDelete('cascade'); 
             $table->timestamps();
         });
     }
