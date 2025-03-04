@@ -22,6 +22,20 @@ class News extends Model
         'published_at' => 'datetime',
     ];
 
+    public function setTagsAttribute($value)
+    {
+        if (is_string($value)) {
+            $this->attributes['tags'] = json_encode(array_map('trim', explode(',', $value)));
+        } else {
+            $this->attributes['tags'] = json_encode($value);
+        }
+    }
+
+    public function getTagsAttribute($value)
+    {
+        return is_array(json_decode($value, true)) ? implode(', ', json_decode($value, true)) : '';
+    }
+
     public function likes()
     {
         return $this->belongsToMany(User::class, 'news_likes')->withTimestamps();
