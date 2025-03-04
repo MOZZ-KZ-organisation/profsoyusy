@@ -13,14 +13,14 @@ return new class extends Migration
             $table->string('title');
             $table->text('description');
             $table->string('media_url')->nullable(); 
-            $table->text('tags')->nullable(); 
+            $table->json('tags')->nullable(); 
             $table->unsignedBigInteger('likes_count')->default(0);
             $table->unsignedBigInteger('views_count')->default(0);
-            $table->date('published_at'); 
+            $table->timestamp('published_at'); 
             $table->timestamps();
 
             $table->index('title');
-            $table->index('tags');
+            $table->index('tags(100)');
             $table->index('published_at');
         });
     }

@@ -25,7 +25,7 @@ class NewsController extends Controller
         }
         if ($request->has('tags')) {
             $tags = explode(',', $request->tags);  
-            $query->whereJsonContains('tags', $tags);
+            $query->whereRaw("JSON_CONTAINS(tags, ?)", [json_encode($tags)]);
         }
         $news = $query->latest()->get(); 
         return NewsResource::collection($news);
@@ -94,10 +94,8 @@ class NewsController extends Controller
     public function getTags()
     {
         $tags = DB::table('news')->pluck('tags')
-                ->map(function ($tagsString) {
-                    $decodedTags = json_decode($tagsString);
-                    return $decodedTags ?: [];        
-                })->flatten()->unique() ->values(); 
+            ->map(fn($tags) => json_decode($tags, true) ?? []) 
+            ->flatten() ->unique() ->values(); 
         return response()->json(['data' => $tags]);
     }
 }

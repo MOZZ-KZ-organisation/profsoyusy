@@ -19,7 +19,7 @@ class News extends Model
     ];
     protected $casts = [
         'tags' => 'array',
-        'published_at' => 'date',
+        'published_at' => 'datetime',
     ];
 
     public function likes()
