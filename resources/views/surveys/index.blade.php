@@ -35,7 +35,7 @@
                 </td>                
                 <td>
                     <a href="{{ route('surveys.show', $survey) }}" class="btn btn-warning btn-sm"><i class="voyager-eye"></i> <span class="hidden-xs hidden-sm">Посмотреть</span></a>
-                    {{-- <a href="{{ route('surveys.edit', $survey) }}" class="btn btn-primary btn-sm"><i class="voyager-edit"></i> <span class="hidden-xs hidden-sm"> Изменить</span></a> --}}
+                    <a href="{{ route('surveys.edit', $survey) }}" class="btn btn-primary btn-sm"><i class="voyager-edit"></i> <span class="hidden-xs hidden-sm"> Изменить</span></a>
                     <form action="{{ route('surveys.destroy', $survey) }}" method="POST" style="display:inline;">
                         @csrf @method('DELETE')
                         <button type="submit" class="btn btn-danger btn-sm"><i class="voyager-trash"></i> <span class="hidden-xs hidden-sm">Удалить</span></button>

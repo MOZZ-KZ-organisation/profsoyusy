@@ -2,81 +2,54 @@
 
 @section('content')
 <div class="container">
-    <h1 class="page-title"><i class="voyager-edit"></i> Редактировать анкету</h1>
+    <h1 class="page-title"><i class="voyager-edit"></i> Редактирование анкеты</h1>
     <div class="panel">
         <div class="panel-body">
-            <form action="{{ route('surveys.update', $survey) }}" method="POST" enctype="multipart/form-data">
+            <form id="editSurveyForm" enctype="multipart/form-data">
                 @csrf
-                @method('PUT')
-
                 <div class="form-group">
-                    <label>Название анкеты</label>
-                    <input type="text" name="title" class="form-control" value="{{ $survey->title }}" required>
+                    <h5>Название анкеты</h5>
+                    <input type="text" name="title" id="title" class="form-control" value="{{ $survey->title }}" required>
                 </div>
-
                 <div id="questionsContainer">
-                    <h3 class="title">Вопросы</h3>
-                    @php
-                        $questions = json_decode($survey->questions, true);
-                    @endphp
-
-                    @if ($questions)
-                        @foreach ($questions as $index => $q)
-                            <div class="form-group border p-3 mb-3">
-                                <label>Вопрос</label>
-                                <input type="text" name="questions[{{ $index }}][question]" class="mb-2 form-control question-input" value="{{ $q['question'] }}" required>
-
-                                <div class="optionsContainer">
-                                    @foreach ($q['options'] as $optionIndex => $option)
-                                        <div class="input-group mt-2">
-                                            <input type="text" name="questions[{{ $index }}][options][]" class="form-control" value="{{ $option }}" required>
-                                            <div class="input-group-append">
-                                                <button type="button" class="btn btn-danger removeOptionBtn"><i class="voyager-trash"></i></button>
-                                            </div>
-                                        </div>
-                                    @endforeach
-                                </div>
-
-                                <button type="button" class="btn btn-secondary btn-add-new mt-2 addOptionBtn">
-                                    <i class="voyager-plus"></i> <span>Добавить вариант ответа</span>
-                                </button>
-                                <button type="button" class="btn btn-danger mt-2 removeQuestionBtn">
-                                    <i class="voyager-trash"></i> Удалить вопрос
-                                </button>
+                    <h3>Вопросы</h3>
+                    @foreach(json_decode($survey->questions, true) as $index => $question)
+                        <div class="question-block border p-3 mb-3">
+                            <h5>Вопрос</h5>
+                            <input type="text" name="questions[{{ $index }}][question]" class="form-control question-input" value="{{ $question['question'] }}" required>
+                            <h5 class="mt-3">Варианты ответов</h5>
+                            <div class="optionsContainer btn-sm">
+                                @foreach($question['options'] as $option)
+                                    <div class="input-group" style="display: flex; gap: 5px; align-items: center;">
+                                        <input type="text" name="questions[{{ $index }}][options][]" class="form-control" value="{{ $option }}" required>
+                                        <button type="button" class="btn btn-danger removeOptionBtn">×</button>
+                                    </div>
+                                @endforeach
                             </div>
-                        @endforeach
-                    @endif
+                            <button type="button" class="btn btn-sm btn-success addOptionBtn">Добавить вариант</button>
+                            <button type="button" class="btn btn-sm btn-danger removeQuestionBtn">Удалить вопрос</button>
+                        </div>
+                    @endforeach
                 </div>
 
-                <button type="button" class="btn btn-primary mt-2" id="addQuestionBtn">
-                    <i class="voyager-plus"></i> <span>Добавить вопрос</span>
-                </button>
+                <button type="button" class="btn btn-primary mt-3" id="addQuestionBtn">Добавить вопрос</button>
 
                 <div class="form-group mt-4">
-                    <label>Загрузить новые фото</label>
-                    <input type="file" name="images[]" id="imageUpload" class="form-control" multiple>
+                    <label>Изображения</label>
+                    <input type="file" name="images[]" class="form-control" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" multiple>
+                    <div class="mt-3">
+                        @if(!empty($survey->images) && is_array(json_decode($survey->images, true)))
+                            @foreach(json_decode($survey->images, true) as $image)
+                                <div class="image-preview" style="display: flex; align-items: center; gap: 10px; margin-top: 10px;">
+                                    <img src="{{ asset('storage/' . $image) }}" width="150">
+                                    <button type="button" class="btn btn-danger removeImageBtn" data-image="{{ $image }}">Удалить</button>
+                                </div>
+                            @endforeach
+                        @endif
+                    </div>
                 </div>
 
-                <h4>Текущие изображения:</h4>
-                @php
-                    $images = json_decode($survey->images, true);
-                @endphp
-
-                @if ($images)
-                    <div id="existingImages">
-                        @foreach ($images as $image)
-                            <div class="d-inline-block position-relative m-1">
-                                <img src="{{ asset('storage/' . $image) }}" class="img-thumbnail" width="100">
-                                <button type="button" class="btn btn-danger btn-sm position-absolute" style="top: 5px; right: 5px;" onclick="removeExistingImage('{{ $image }}')">✖</button>
-                            </div>
-                        @endforeach
-                    </div>
-                @endif
-
-                <input type="hidden" name="remove_images" id="removeImages" value="">
-
-                <button type="submit" class="btn btn-success mt-3">Сохранить изменения</button>
-                <a href="{{ route('surveys.index') }}" class="btn btn-secondary mt-3">Отмена</a>
+                <button type="submit" class="btn btn-success">Сохранить</button>
             </form>
         </div>
     </div>
@@ -84,85 +57,84 @@
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-    let removeImages = [];
-
-    document.querySelectorAll(".removeOptionBtn").forEach(btn => {
-        btn.addEventListener("click", function () {
-            this.closest(".input-group").remove();
-        });
-    });
-
+    let questionIndex = document.querySelectorAll(".question-block").length;
     document.getElementById("addQuestionBtn").addEventListener("click", function () {
-        const questionIndex = document.querySelectorAll(".form-group.border").length;
-        const questionDiv = document.createElement("div");
-        questionDiv.classList.add("form-group", "border", "p-3", "mb-3");
-        questionDiv.innerHTML = `
+        const container = document.getElementById("questionsContainer");
+        const questionBlock = document.createElement("div");
+        questionBlock.classList.add("question-block", "border", "p-3", "mb-3");
+        questionBlock.innerHTML = `
             <label>Вопрос</label>
-            <input type="text" name="questions[${questionIndex}][question]" class="mb-2 form-control question-input" required>
+            <input type="text" name="questions[${questionIndex}][question]" class="form-control question-input" required>
+
+            <h5 class="mt-3">Варианты ответов</h5>
             <div class="optionsContainer"></div>
-            <button type="button" class="btn btn-secondary btn-add-new mt-2 addOptionBtn">
-                <i class="voyager-plus"></i> <span>Добавить вариант ответа</span>
-            </button>
-            <button type="button" class="btn btn-danger mt-2 removeQuestionBtn">
-                <i class="voyager-trash"></i> Удалить вопрос
-            </button>
+
+            <button type="button" class="btn btn-sm btn-success addOptionBtn">Добавить вариант</button>
+            <button type="button" class="btn btn-sm btn-danger removeQuestionBtn">Удалить вопрос</button>
         `;
-        document.getElementById("questionsContainer").appendChild(questionDiv);
-
-        questionDiv.querySelector(".addOptionBtn").addEventListener("click", function () {
-            addOption(questionDiv, questionIndex);
-        });
-
-        questionDiv.querySelector(".removeQuestionBtn").addEventListener("click", function () {
-            questionDiv.remove();
-        });
-
-        addOption(questionDiv, questionIndex);
+        container.appendChild(questionBlock);
+        questionIndex++;
     });
 
-    function addOption(questionDiv, questionIndex) {
-        const optionsContainer = questionDiv.querySelector(".optionsContainer");
-        const optionDiv = document.createElement("div");
-        optionDiv.classList.add("input-group", "mt-2");
-        optionDiv.innerHTML = `
-            <input type="text" name="questions[${questionIndex}][options][]" class="form-control" placeholder="ответ" required>
-            <div class="input-group-append">
-                <button type="button" class="btn btn-danger removeOptionBtn"><i class="voyager-trash"></i></button>
-            </div>
-        `;
-        optionsContainer.appendChild(optionDiv);
-        optionDiv.querySelector(".removeOptionBtn").addEventListener("click", function () {
-            optionDiv.remove();
-        });
-    }
-
-    window.removeExistingImage = function(image) {
-        removeImages.push(image);
-        document.getElementById("removeImages").value = JSON.stringify(removeImages);
-    }
+    document.addEventListener("click", function (event) {
+        if (event.target.classList.contains("addOptionBtn")) {
+            const optionsContainer = event.target.previousElementSibling;
+            const inputGroup = document.createElement("div");
+            inputGroup.classList.add("input-group", "mb-2");
+            inputGroup.innerHTML = `
+                <input type="text" name="questions[${questionIndex}][options][]" class="form-control" required>
+                <div class="input-group-append">
+                    <button type="button" class="btn btn-danger removeOptionBtn">×</button>
+                </div>
+            `;
+            optionsContainer.appendChild(inputGroup);
+        }
+    });
+    document.addEventListener("click", function (event) {
+        if (event.target.classList.contains("removeOptionBtn")) {
+            event.target.closest(".input-group").remove();
+        }
+    });
+    document.addEventListener("click", function (event) {
+        if (event.target.classList.contains("removeQuestionBtn")) {
+            event.target.closest(".question-block").remove();
+        }
+    });
+    document.addEventListener("click", function (event) {
+        if (event.target.classList.contains("removeImageBtn")) {
+            const image = event.target.dataset.image;
+            fetch("{{ route('surveys.update', $survey->id) }}", {
+                method: "POST",
+                headers: { "X-CSRF-TOKEN": "{{ csrf_token() }}", "Content-Type": "application/json" },
+                body: JSON.stringify({ 
+                    _method: "PATCH",
+                    delete_image: image 
+                })
+            }).then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    event.target.closest(".image-preview").remove();
+                } else {
+                    alert("Ошибка при удалении изображения.");
+                }
+            })
+            .catch(error => console.error("Ошибка:", error));
+        }
+    });
     document.getElementById("editSurveyForm").addEventListener("submit", function (e) {
-    e.preventDefault();
-    const updateBtn = document.getElementById("updateBtn");
-    const updateText = document.getElementById("updateText");
-    const loadingSpinner = document.getElementById("loadingSpinner");
-
-    updateBtn.disabled = true;
-    updateText.textContent = "Сохранение...";
-    loadingSpinner.classList.remove("d-none");
-
-    const formData = new FormData(this);
-
-    fetch("{{ route('surveys.update', $survey->id) }}", {
-        method: "POST",
-        body: formData
-    })
-    .then(response => response.json())
-    .then(data => {
-        window.location.href = "{{ route('surveys.show', $survey->id) }}";
-    })
-    .catch(error => console.error("Ошибка:", error));
-});
-
+        e.preventDefault();
+        const formData = new FormData(this);
+        formData.append('_method', 'PUT');
+        fetch("{{ route('surveys.update', $survey->id) }}", {
+            method: "POST",
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            window.location.reload();
+        })
+        .catch(error => console.error("Ошибка:", error));
+    });
 });
 </script>
 @endsection

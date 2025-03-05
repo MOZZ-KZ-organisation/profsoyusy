@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\SurveyRequest;
 use App\Models\Survey;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class SurveyAdminController extends Controller
 {
@@ -47,23 +48,30 @@ class SurveyAdminController extends Controller
         return view('surveys.edit', compact('survey'));
     }
 
-    public function update(SurveyRequest $request, $id)
+    public function update(Request $request, Survey $survey)
     {
-        $data = $request->validated();
+        if ($request->has('delete_image')) {
+            $oldImages = json_decode($survey->images, true);
+            $newImages = array_filter($oldImages, function ($img) use ($request) {
+                return $img !== $request->delete_image;
+            });
+            Storage::disk('public')->delete($request->delete_image);
+            $survey->update(['images' => json_encode(array_values($newImages))]);
+            return response()->json(['success' => true]);
+        }
+        $data = $request->only(['title', 'questions']);
+        $data['questions'] = json_encode($data['questions']);
         if ($request->hasFile('images')) {
-            $data['images'] = array_map(function ($image) {
+            $newImages = array_map(function ($image) {
                 return $image->store('surveys', 'public');
             }, $request->file('images'));
+            $oldImages = json_decode($survey->images, true) ?? [];
+            $data['images'] = array_merge($oldImages, $newImages);
         } else {
-            $data['images'] = [];
+            $data['images'] = json_decode($survey->images, true) ?? [];
         }
-        $survey = Survey::findOrFail($id);
-        $survey->update([
-            'title' => $request->title,
-            'questions' => json_encode($request->questions),
-            'images' => json_encode($data['images']),
-        ]);
-        return redirect()->route('surveys.index')->with('success', 'Анкета обновлена!');
+        $survey->update(['title' => $data['title'], 'questions' => $data['questions'], 'images' => json_encode($data['images'])]);    
+        return response()->json(['message' => 'Анкета обновлена!', 'survey' => $survey]);
     }
 
     public function destroy(Survey $survey)

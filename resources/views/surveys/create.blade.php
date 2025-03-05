@@ -9,7 +9,7 @@
     <form id="surveyForm">
         @csrf
         <div class="form-group">
-            <label class="control-label">Название анкеты</label>
+            <label class="control-label" style="font-weight: 600;">Название анкеты</label>
             <input type="text" name="title" id="title" class="form-control" required>
         </div>
         <div id="questionsContainer">
@@ -18,9 +18,9 @@
         <button type="button" class="btn btn-primary mt-2" id="addQuestionBtn"><i class="voyager-plus"></i> <span>Добавить вопрос</span></button>
         <br><br>
         <div class="form-group">
-            <label class="control-label">Загрузить фото</label>
-            <input type="file" name="images[]" id="imageUpload" class="form-control" multiple>
-            <div id="imagePreview" class="mt-2"></div>
+            <label class="control-label" style="font-weight: 600;">Загрузить фото</label>
+            <input type="file" name="images[]" id="imageUpload" class="form-control" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" multiple>
+            <div id="imagePreview" class="mt-2"style="display: flex; align-items: center; gap: 10px; margin-top: 10px;"></div>
         </div> 
         <button type="submit" class="btn btn-success" id="submitBtn">
             <span id="submitText">Сохранить анкету</span>
@@ -48,7 +48,7 @@
                 <label>Вопрос</label>
                 <input type="text" name="questions[${questionCount}][question]" class="mb-2 form-control question-input" required>
                 <div class="optionsContainer" style="margin: 10px;"></div>
-                <button type="button" class="btn btn-secondary btn-add-new mt-2 addOptionBtn"><i class="voyager-plus"></i> <span>Добавить вариант ответа</span></button>
+                <button type="button" class="btn btn-success btn-add-new mt-2 addOptionBtn"><i class="voyager-plus"></i> <span>Добавить вариант</span></button>
                 <button type="button" class="btn btn-danger mt-2 removeQuestionBtn"><i class="voyager-trash"></i> Удалить вопрос</button>
             `;
             document.getElementById("questionsContainer").appendChild(questionDiv);
@@ -68,8 +68,8 @@
             const optionDiv = document.createElement("div");
             optionDiv.classList.add("input-group", "mt-2");
             optionDiv.innerHTML = `
-                <input type="text" name="questions[${questionIndex}][options][]" class="form-control" placeholder="ответ" required>
-                <div class="input-group-append">
+                <div class="input-group" style="display: flex; gap: 5px; align-items: center;">
+                    <input type="text" name="questions[${questionIndex}][options][]" class="form-control" placeholder="ответ" required>
                     <button type="button" class="btn btn-danger removeOptionBtn"><i class="voyager-trash"></i></button>
                 </div>
             `;
