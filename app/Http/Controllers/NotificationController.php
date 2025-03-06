@@ -17,7 +17,7 @@ class NotificationController extends Controller
 
     public function appealResponses(Request $request)
     {
-        $notifications = Notification::unread()
+        $notifications = Notification::withoutGlobalScope('generalOnly')->unread()
             ->where('user_id', $request->user()->id)
             ->where('type', 'appeal_response')->get();
         return NotificationResource::collection($notifications);
