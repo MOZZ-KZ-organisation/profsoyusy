@@ -27,6 +27,7 @@ class NewsController extends Controller
         }
         if ($request->has('tags')) {
             $tags = explode(',', $request->tags);
+            $tags = array_map('trim', $tags); 
             $query->where(function ($q) use ($tags) {
                 foreach ($tags as $tag) {
                     $q->orWhereRaw("JSON_CONTAINS(tags, ?)", [json_encode($tag)]);

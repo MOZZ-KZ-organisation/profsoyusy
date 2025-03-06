@@ -23,8 +23,11 @@ class NotificationController extends Controller
         return NotificationResource::collection($notifications);
     }
 
-    public function markAsRead(Notification $notification)
+    public function markAsRead(Request $request, Notification $notification)
     {
+        if ($notification->user_id !== $request->user()->id) {
+            return response()->json(['message' => 'Forbidden'], 403);
+        }
         $notification->markAsRead();
         return response()->json(['message' => 'MARKED']);
     }
