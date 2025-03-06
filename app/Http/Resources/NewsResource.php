@@ -16,8 +16,8 @@ class NewsResource extends JsonResource
             'id' => $this->id,
             'title' => $this->title,
             'description' => $this->description,
-            'media_url' => $this->media_url,
-            'tags' => $this->tags,
+            'media_url' => $this->getMediaUrl(),
+            'tags' => $this->getTags(),
             'published_at' => $this->published_at->toDateTimeString(),
         ];
         if ($isShowRequest && $isNotAdmin) {
@@ -26,5 +26,17 @@ class NewsResource extends JsonResource
             $data['has_liked'] = $this->likes()->where('user_id', $user->id)->exists();
         }
         return $data;
+    }
+
+    private function getMediaUrl()
+    {
+        $media = json_decode($this->media_url, true);
+        return is_array($media) && !empty($media) ? $media[0]['download_link'] : null;
+    }
+
+    private function getTags()
+    {
+        $tags = json_decode($this->getRawOriginal('tags'), true);
+        return is_array($tags) ? $tags : [];
     }
 }

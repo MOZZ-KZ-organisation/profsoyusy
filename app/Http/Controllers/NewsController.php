@@ -20,14 +20,20 @@ class NewsController extends Controller
     {
         $query = News::published();
         if ($request->has('search')) {
-            $query->where('title', 'like', '%' . $request->search . '%')
+            $query->where(function ($q) use ($request) {
+                $q->where('title', 'like', '%' . $request->search . '%')
                 ->orWhere('description', 'like', '%' . $request->search . '%');
+            });
         }
         if ($request->has('tags')) {
-            $tags = explode(',', $request->tags);  
-            $query->whereRaw("JSON_CONTAINS(tags, ?)", [json_encode($tags)]);
+            $tags = explode(',', $request->tags);
+            $query->where(function ($q) use ($tags) {
+                foreach ($tags as $tag) {
+                    $q->orWhereRaw("JSON_CONTAINS(tags, ?)", [json_encode($tag)]);
+                }
+            });
         }
-        $news = $query->latest()->get(); 
+        $news = $query->latest()->get();
         return NewsResource::collection($news);
     }
 
