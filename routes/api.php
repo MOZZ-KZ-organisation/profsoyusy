@@ -67,7 +67,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/notifications', [NotificationController::class, 'index']);
     Route::get('/notifications/appeal-responses', [NotificationController::class, 'appealResponses']);
-    Route::post('/notifications/{notification}/read', [NotificationController::class, 'markAsRead']);
+    Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead']);
 
     Route::get('/arrival-schedules', [ArrivalScheduleController::class, 'index']);
     Route::get('/arrival-schedules/{arrivalSchedule}', [ArrivalScheduleController::class, 'show']);
