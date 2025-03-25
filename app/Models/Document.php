@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Storage;
 class Document extends Model
 {
     use HasFactory;
-    protected $fillable = ['file_path', 'original_name', 'text'];
+    protected $fillable = ['file_path', 'text'];
     public function getFormattedDateAttribute()
     {
         Carbon::setLocale('ru');
@@ -19,7 +19,18 @@ class Document extends Model
     
     public function getFileSize()
     {
-        $sizeInBytes = Storage::disk('public')->size($this->file_path);
+        $files = json_decode($this->file_path, true);
+        if (!is_array($files) || empty($files)) {
+            return "Unknown size";
+        }
+        $filePath = $files[0]['download_link'] ?? null;
+        if (!$filePath) {
+            return "Invalid file data";
+        }
+        if (!Storage::disk('public')->exists($filePath)) {
+            return "File not found";
+        }
+        $sizeInBytes = Storage::disk('public')->size($filePath);
         return number_format($sizeInBytes / 1024, 2) . ' KB';
     }
 }
