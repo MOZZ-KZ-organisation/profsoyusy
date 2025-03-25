@@ -35,7 +35,15 @@ class DocumentController extends Controller
 
     public function download(Document $document)
     {
-        return response()->download(storage_path('app/public/' . $document->file_path), $document->original_name);
+        $fileData = json_decode($document->file_path, true)[0] ?? null;
+        if (!$fileData || !isset($fileData['download_link'], $fileData['original_name'])) {
+            return response()->json(['error' => 'Invalid file data'], 400);
+        }
+        $filePath = storage_path('app/public/' . $fileData['download_link']);
+        if (!file_exists($filePath)) {
+            return response()->json(['error' => 'File not found'], 404);
+        }
+        return response()->download($filePath, $fileData['original_name']);
     }
 
     public function destroy(Document $document)
