@@ -44,7 +44,9 @@ class NewsController extends Controller
         if (is_null($news)) {
             return response()->json(['message' => 'NOT_FOUND'], 404);
         }
-        $news->increment('views_count');
+        $news->timestamps = false; 
+        $news->increment('views_count'); 
+        $news->timestamps = true;
         return new NewsResource($news);
     }
 
