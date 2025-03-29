@@ -13,8 +13,8 @@ class StoryResource extends JsonResource
         return [
             'id' => $this->id,
             'title' => $this->title,
-            'media_files' => collect($this->media_files)->map(function ($file) {
-                return url('storage/' . $file);
+            'media_files' => collect(json_decode($this->media_files, true))->map(function ($file) {
+                return url('storage/' . $file['download_link']);
             }),
             'created_at' => $this->created_at->toDateTimeString(),
         ];
