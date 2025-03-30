@@ -20,8 +20,8 @@ class BayananulTourApplication extends Model
     ];
 
     protected $casts = [
-        'arrival_date' => 'date',
-    ];
+        'arrival_date' => 'date:Y-m-d',
+    ];    
 
     public function user()
     {
