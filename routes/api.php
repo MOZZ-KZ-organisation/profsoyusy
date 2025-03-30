@@ -5,6 +5,7 @@ use App\Http\Controllers\AppealController;
 use App\Http\Controllers\ArrivalScheduleController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ChatController;
 use App\Http\Controllers\ChildVacationApplicationController;
 use App\Http\Controllers\DiscountController;
 use App\Http\Controllers\DocumentController;
@@ -61,6 +62,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('news/{id}/like', [NewsController::class, 'like'])->name('news.like');
     Route::post('news/{id}/unlike', [NewsController::class, 'unlike'])->name('news.unlike');
     Route::get('tags', [NewsController::class, 'getTags']);
+
+    Route::get('/chats', [ChatController::class, 'index']);
+    Route::post('/chats/start', [ChatController::class, 'startChat']);
+    Route::post('/chats/{chat}/messages', [ChatController::class, 'sendMessage']);
+    Route::get('/chats/{chat}/messages', [ChatController::class, 'getMessages']);
+    Route::post('/messages/{message}/read', [ChatController::class, 'markAsRead']);
 
     Route::get('/user/applications', [UserController::class, 'applications']);
 
