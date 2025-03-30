@@ -15,7 +15,7 @@ class ChatController extends Controller
     public function index(Request $request)
     {
         $user = $request->user();
-        if ($user->role === 'admin') {
+        if ($user->role->name === 'admin') {
             $chats = Chat::with('user')->get();
         } else {
             $chats = Chat::where('user_id', $user->id)->with('admin')->get();
@@ -26,7 +26,9 @@ class ChatController extends Controller
     public function startChat(SendMessageRequest $request)
     {
         $user = $request->user();
-        $admin = User::where('role', 'admin')->firstOrFail();
+        $admin = User::whereHas('role', function ($query) {
+            $query->where('name', 'admin');
+        })->firstOrFail();        
         $chat = Chat::firstOrCreate([
             'user_id' => $user->id,
             'admin_id' => $admin->id,
