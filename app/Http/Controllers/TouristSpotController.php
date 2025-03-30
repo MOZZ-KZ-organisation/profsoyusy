@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\BayanulTourApplicationRequest;
 use App\Http\Requests\TouristSpotApplicationRequest;
 use App\Http\Requests\TouristSpotRequest;
+use App\Http\Resources\BayanulTourApplicationResource;
 use App\Http\Resources\TouristSpotApplicationResource;
 use App\Http\Resources\TouristSpotNameResource;
 use App\Http\Resources\TouristSpotResource;
+use App\Models\BayananulTourApplication;
 use App\Models\TouristSpot;
 use App\Models\TouristSpotApplication;
 use Illuminate\Http\Request;
@@ -26,6 +29,14 @@ class TouristSpotController extends Controller
         $bases = TouristSpot::where('category', 'tour_bases_bayanaul')
             ->select('id', 'name')->get();
         return TouristSpotNameResource::collection($bases);
+    }
+
+    public function applyBayananul(BayanulTourApplicationRequest $request)
+    {
+        $data = $request->validated();
+        $data['user_id'] = Auth::id();
+        $application = BayananulTourApplication::create($data);
+        return new BayanulTourApplicationResource($application);
     }
 
     public function show($id)

@@ -53,6 +53,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/tourist-spots', [TouristSpotController::class, 'index']);
     Route::get('/tourist-spots/{id}', [TouristSpotController::class, 'show']);
     Route::post('/tourist-spots/apply', [TouristSpotController::class, 'apply']);
+    Route::post('/tourist-spots/apply-bayanaul', [TouristSpotController::class, 'applyBayananul']);
     Route::get('/tour-bases-bayanaul', [TouristSpotController::class, 'getBayanulBases']);
 
     Route::get('/news', [NewsController::class, 'getNews']);
