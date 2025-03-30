@@ -31,7 +31,10 @@ class NewsResource extends JsonResource
     private function getMediaUrl()
     {
         $media = json_decode($this->media_url, true);
-        return is_array($media) && !empty($media) ? $media[0]['download_link'] : null;
+        if (is_array($media) && !empty($media)) {
+            return url('storage/' . ltrim($media[0]['download_link'], '/'));
+        }
+        return $this->media_url ? url('storage/' . ltrim($this->media_url, '/')) : null;
     }
 
     private function getTags()

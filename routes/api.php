@@ -53,6 +53,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/tourist-spots', [TouristSpotController::class, 'index']);
     Route::get('/tourist-spots/{id}', [TouristSpotController::class, 'show']);
     Route::post('/tourist-spots/apply', [TouristSpotController::class, 'apply']);
+    Route::get('/tour-bases-bayanaul', [TouristSpotController::class, 'getBayanulBases']);
 
     Route::get('/news', [NewsController::class, 'getNews']);
     Route::get('/news/{id}', [NewsController::class, 'show'])->name('news.show');
@@ -73,6 +74,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/arrival-schedules/{arrivalSchedule}', [ArrivalScheduleController::class, 'show']);
 
     Route::post('/child-vacation-applications', [ChildVacationApplicationController::class, 'store']);
+    Route::get('/surveys', [SurveyController::class, 'index']);
     Route::get('/surveys/{survey}', [SurveyController::class, 'show']);
     Route::post('/survey-results', [SurveyController::class, 'storeResult']);
     Route::get('/documents', [DocumentController::class, 'index']); 
@@ -123,7 +125,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::put('/arrival-schedules/{arrivalSchedule}', [ArrivalScheduleController::class, 'update']);
         Route::get('/child-vacation-applications', [ChildVacationApplicationController::class, 'index']);
         Route::get('/child-vacation-applications/{application}', [ChildVacationApplicationController::class, 'showApplication']);
-        Route::get('/surveys', [SurveyController::class, 'index']);
+        
         Route::post('/surveys', [SurveyController::class, 'store']);
         Route::get('/surveys/{survey}/results', [SurveyController::class, 'indexResults']);
         Route::get('/survey-results/{result}', [SurveyController::class, 'showResults']);

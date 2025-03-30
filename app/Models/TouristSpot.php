@@ -11,7 +11,8 @@ class TouristSpot extends Model
     protected $fillable = [
         'name',
         'description',
-        'images'
+        'images',
+        'category',
     ];
 
     protected $casts = [

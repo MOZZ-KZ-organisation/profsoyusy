@@ -16,7 +16,7 @@ return new class extends Migration
             $table->json('tags')->nullable(); 
             $table->unsignedBigInteger('likes_count')->default(0);
             $table->unsignedBigInteger('views_count')->default(0);
-            $table->timestamp('published_at'); 
+			$table->dateTime('published_at'); 
             $table->timestamps();
 
             $table->index('title');

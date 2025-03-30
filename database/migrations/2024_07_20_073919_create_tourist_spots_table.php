@@ -13,6 +13,7 @@ return new class extends Migration
             $table->string('name');
             $table->text('description');
             $table->json('images')->nullable();
+            $table->enum('category', ['discovery_borovoe', 'tour_bases_bayanaul']);
             $table->timestamps();
         });
     }

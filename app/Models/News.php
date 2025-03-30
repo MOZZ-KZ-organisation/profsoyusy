@@ -21,7 +21,7 @@ class News extends Model
         'tags' => 'array',
         'published_at' => 'datetime',
     ];
-
+	
     public function setTagsAttribute($value)
     {
         if (is_string($value)) {
@@ -44,5 +44,12 @@ class News extends Model
     public function scopePublished($query)
     {
         return $query->where('published_at', '<=', now());
+    }
+	
+	public function incrementViews()
+    {
+        return static::where('id', $this->id)->update([
+            'views_count' => $this->views_count + 1
+        ]);
     }
 }
