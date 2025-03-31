@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\SendMessageRequest;
+use App\Http\Resources\ChatPreviewResource;
 use App\Http\Resources\ChatResource;
 use App\Http\Resources\MessageResource;
 use App\Models\Chat;
@@ -14,13 +15,8 @@ class ChatController extends Controller
 {
     public function index(Request $request)
     {
-        $user = $request->user();
-        if ($user->role->name === 'admin') {
-            $chats = Chat::with('user')->get();
-        } else {
-            $chats = Chat::where('user_id', $user->id)->with('admin')->get();
-        }
-        return ChatResource::collection($chats);
+        $chats = Chat::where('user_id', $request->user()->id)->get();
+        return ChatPreviewResource::collection($chats);    
     }
 
     public function startChat(SendMessageRequest $request)
@@ -51,8 +47,12 @@ class ChatController extends Controller
 
     public function getMessages(Chat $chat)
     {
-        $messages = $chat->messages()->orderBy('created_at')->get();
-        return MessageResource::collection($messages);
+        $user = request()->user();
+        $chat->messages()
+            ->where('sender_id', '!=', $user->id)
+            ->where('is_read', false)
+            ->update(['is_read' => true]);
+        return new ChatResource($chat);
     }
 
     public function markAsRead(Message $message)

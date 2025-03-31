@@ -11,11 +11,10 @@ class MessageResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'chat_id' => $this->chat_id,
-            'sender_id' => $this->sender_id,
             'message' => $this->message,
-            'is_read' => $this->is_read,
             'created_at' => $this->created_at->format('H:i'),
+            'is_me' => $this->sender_id === $request->user()->id,
+            'is_read' => (bool) $this->is_read,
         ];
     }
 }

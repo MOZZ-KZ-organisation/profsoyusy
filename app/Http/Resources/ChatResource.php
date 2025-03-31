@@ -11,9 +11,22 @@ class ChatResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'user' => $this->user->name,
-            'admin' => new UserResource($this->whenLoaded('admin')),
-            'last_message' => new MessageResource($this->messages()->latest()->first()),
+            'title' => $this->title,
+            'messages' => $this->messages()
+                ->orderBy('created_at')
+                ->get()
+                ->groupBy(function ($msg) {
+                    return $msg->created_at->format('Y-m-d');
+                })
+                ->map(function ($group) use ($request) {
+                    return MessageResource::collection($group);
+                })
+                ->map(function ($items, $date) {
+                    return [
+                        'date' => $date,
+                        'items' => $items->values()
+                    ];
+                })->values()
         ];
     }
 }

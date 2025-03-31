@@ -25,4 +25,14 @@ class Chat extends Model
     {
         return $this->hasMany(Message::class);
     }
+
+    public function lastMessage()
+    {
+        return $this->hasOne(Message::class)->latestOfMany();
+    }
+
+    public function unreadMessages()
+    {
+        return $this->messages()->where('is_read', false);
+    }
 }
