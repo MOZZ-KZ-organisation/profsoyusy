@@ -45,7 +45,7 @@ class ChatController extends Controller
             'sender_id' => $request->user()->id,
             'message' => $request->message,
         ]);
-        broadcast(new NewMessageSent($message));
+        event(new NewMessageSent($message));
         return new MessageResource($message);
     }
 
