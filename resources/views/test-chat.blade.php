@@ -3,7 +3,9 @@
 <head>
     <title>Тест Чата</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link rel="stylesheet" href="/css/app.css">
+    <script src="https://js.pusher.com/7.2/pusher.min.js"></script>
+    <script src="/js/app.js" defer></script>
 </head>
 <body>
     <h1>Ожидаем новое сообщение...</h1>
