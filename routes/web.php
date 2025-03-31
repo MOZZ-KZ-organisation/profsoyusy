@@ -13,3 +13,7 @@ Route::group(['prefix' => 'admin'], function () {
 });
 
 Route::resource('surveys', SurveyAdminController::class);
+
+Route::get('/test-chat', function () {
+    return view('test-chat');
+});
