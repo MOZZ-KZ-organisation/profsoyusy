@@ -10,12 +10,13 @@ return new class extends Migration
     {
         Schema::create('chats', function (Blueprint $table) {
             $table->id();
+            $table->string('title');
             $table->foreignId('user_id')->constrained()->onDelete('cascade'); 
             $table->unsignedBigInteger('admin_id'); 
             $table->timestamps();
         });        
     }
-    
+
     public function down(): void
     {
         Schema::dropIfExists('chats');

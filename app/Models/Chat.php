@@ -9,7 +9,7 @@ class Chat extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['user_id', 'admin_id'];
+    protected $fillable = ['user_id', 'admin_id', 'title'];
 
     public function user()
     {
