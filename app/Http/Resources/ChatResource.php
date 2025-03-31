@@ -7,13 +7,13 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class ChatResource extends JsonResource
 {
-    /**
-     * Transform the resource into an array.
-     *
-     * @return array<string, mixed>
-     */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return [
+            'id' => $this->id,
+            'user' => $this->user->name,
+            'admin' => new UserResource($this->whenLoaded('admin')),
+            'last_message' => new MessageResource($this->messages()->latest()->first()),
+        ];
     }
 }
