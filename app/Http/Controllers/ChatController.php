@@ -34,7 +34,7 @@ class ChatController extends Controller
             'sender_id' => $user->id,
             'message' => $request->message,
         ]);
-        return new MessageResource($message);
+        return new ChatResource($chat);
     }
 
     public function sendMessage(SendMessageRequest $request, Chat $chat)
