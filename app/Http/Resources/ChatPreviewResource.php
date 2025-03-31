@@ -14,7 +14,7 @@ class ChatPreviewResource extends JsonResource
             'title' => $this->title,
             'last_message' => $this->lastMessage ? new MessageResource($this->lastMessage) : null,
             'unread_count' => $this->unreadMessages()
-                ->where('receiver_id', $request->user()->id)
+                ->where('sender_id', '!=', $request->user()->id)
                 ->count(),
         ];
     }
