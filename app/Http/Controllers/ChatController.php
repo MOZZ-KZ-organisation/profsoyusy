@@ -26,7 +26,7 @@ class ChatController extends Controller
             $query->where('name', 'admin');
         })->firstOrFail();        
         $chat = Chat::firstOrCreate([
-            'title' => $request->title,
+            'title' => "Поддержка",
             'user_id' => $user->id,
             'admin_id' => $admin->id,
         ]);
