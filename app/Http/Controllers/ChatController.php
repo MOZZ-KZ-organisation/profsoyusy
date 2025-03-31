@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\NewMessageSent;
 use App\Http\Requests\SendMessageRequest;
 use App\Http\Resources\ChatPreviewResource;
 use App\Http\Resources\ChatResource;
@@ -34,6 +35,7 @@ class ChatController extends Controller
             'sender_id' => $user->id,
             'message' => $request->message,
         ]);
+        event(new NewMessageSent($message));
         return new ChatResource($chat);
     }
 
@@ -43,6 +45,7 @@ class ChatController extends Controller
             'sender_id' => $request->user()->id,
             'message' => $request->message,
         ]);
+        event(new NewMessageSent($message));
         return new MessageResource($message);
     }
 
