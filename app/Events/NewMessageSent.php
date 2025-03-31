@@ -24,7 +24,7 @@ class NewMessageSent implements ShouldBroadcast
 
     public function broadcastOn()
     {
-        return new Channel('chat.' . $this->message->chat_id);
+        return ['chat.' . $this->message->chat_id];
     }
 
     public function broadcastAs()

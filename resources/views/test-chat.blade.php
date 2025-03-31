@@ -1,14 +1,11 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Тест Поддержки</title>
-
-    <!-- Pusher CDN -->
-    <script src="https://js.pusher.com/7.2/pusher.min.js"></script>
-
-    <!-- Laravel Echo через CDN -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/laravel-echo/1.11.3/echo.iife.js" integrity="sha512-fK8WyQ2A8h/dz1rXhMEqM47mQbVf/F4v4aCjENAPX18yNzYfXq2s9bKi5m8FdbAvOCMNjB2SpIcvWJ7fPg5NUA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <script src="https://js.pusher.com/7.0/pusher.min.js"></script>
 </head>
 <body>
     <div class="container">
@@ -18,27 +15,22 @@
         </ul>
     </div>
 
-    <script>    
+    <script>
         Pusher.logToConsole = true;
-    
-        const echo = new Echo({
-            broadcaster: 'pusher',
-            key: '{{ env('PUSHER_APP_KEY') }}',
-            cluster: '{{ env('PUSHER_APP_CLUSTER') }}',
-            forceTLS: true
+
+        const pusher = new Pusher('{{ env('PUSHER_APP_KEY') }}', {
+            cluster: '{{ env('PUSHER_APP_CLUSTER') }}'
         });
-    
-        // Подключаемся к приватному каналу
-        echo.channel('chat.2')
-            .listen('.support-message-sent', function (data) {
-                const messageList = document.getElementById('messages');
+
+        // Подключение к каналу и прослушивание события
+        const channel = pusher.subscribe('chat.2');
+        channel.bind('support-message-sent', function(data) {
+            const messageList = document.getElementById('messages');
                 const newMessage = document.createElement('li');
                 newMessage.classList.add('list-group-item');
-    
-                // Отображаем имя отправителя и сообщение
                 newMessage.innerText = `${data.created_at} | ${data.sender_name}: ${data.message}`;
                 messageList.prepend(newMessage);
-            });
-    </script>    
+        });
+    </script>
 </body>
 </html>
