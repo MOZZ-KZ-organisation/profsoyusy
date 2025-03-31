@@ -67,7 +67,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/chats/start', [ChatController::class, 'startChat']);
     Route::post('/chats/{chat}/messages', [ChatController::class, 'sendMessage']);
     Route::get('/chats/{chat}/messages', [ChatController::class, 'getMessages']);
-    Route::post('/messages/{message}/read', [ChatController::class, 'markAsRead']);
 
     Route::get('/user/applications', [UserController::class, 'applications']);
 

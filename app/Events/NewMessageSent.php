@@ -27,13 +27,19 @@ class NewMessageSent implements ShouldBroadcast
         return new PrivateChannel('chat.' . $this->message->chat_id);
     }
 
-    public function broadcastWith()
+    public function broadcastAs()
+    {
+        return 'support-message-sent';
+    }
+
+    public function broadcastWith(): array
     {
         return [
             'id' => $this->message->id,
             'message' => $this->message->message,
             'created_at' => $this->message->created_at->format('H:i'),
-            'is_me' => true,
+            'sender_id' => $this->message->sender_id,
+            'sender_name' => $this->message->sender->name ?? 'User',
         ];
     }
 }
