@@ -18,9 +18,7 @@
         </ul>
     </div>
 
-    <script>
-        // const userId = {{ $userId }};
-    
+    <script>    
         Pusher.logToConsole = true;
     
         const echo = new Echo({
@@ -31,7 +29,7 @@
         });
     
         // Подключаемся к приватному каналу
-        echo.private('chat.2')
+        echo.channel('chat.2')
             .listen('.support-message-sent', function (data) {
                 const messageList = document.getElementById('messages');
                 const newMessage = document.createElement('li');
