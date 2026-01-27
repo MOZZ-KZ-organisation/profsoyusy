@@ -17,3 +17,8 @@ Route::resource('surveys', SurveyAdminController::class);
 Route::get('/test-chat', function () {
     return view('test-chat');
 });
+
+Route::post('admin/application-participants/mass-delete', [
+    'uses' => '\App\Http\Controllers\ApplicationParticipantController@massDelete',
+    'as' => 'voyager.application-participants.massDelete'
+]);

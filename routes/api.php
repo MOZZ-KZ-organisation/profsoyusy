@@ -39,6 +39,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/reset-password', [AuthController::class, 'resetPassword']);
     Route::get('/user/profile', [UserController::class, 'profile']);
     Route::put('/user/profile', [UserController::class, 'updateProfile']);
+	Route::delete('/user/account', [AuthController::class, 'deleteMyAccount']);
 
     Route::get('sport-types', [SportTypeController::class, 'index']);
     Route::get('/sports', [SportController::class, 'index']);

@@ -23,8 +23,9 @@ class AuthController extends Controller
     {
         $data = $request->validated();
         $data['role_id'] = $data['role_id'] ?? 2; 
+		$data['is_active'] = false;
         User::create($data);
-        return response()->json(['message' => 'User created successfully'], 201);
+        return response()->json(['message' => 'Пользователь зарегистрирован. Дождитесь подтверждения администратора'], 201);
     }
 
     public function login(LoginRequest $request)
@@ -34,6 +35,10 @@ class AuthController extends Controller
             return response()->json(['message' => 'Invalid credentials'], 401);
         }
         $user = $request->user();
+		if (!$user->is_active) {
+			Auth::logout();
+			return response()->json(['message' => 'Ваш аккаунт ещё не подтверждён администратором'], 403);
+		}
         $token = $user->createToken('auth_token')->plainTextToken;
         return response()->json(['access_token' => $token]);
     }
@@ -73,6 +78,9 @@ class AuthController extends Controller
         if (!$user) {
             return response()->json(['message' => 'NOT_FOUND'], 404);
         }
+		if (!$user->is_active) {
+			return response()->json(['message' => 'Ваш аккаунт ещё не подтверждён администратором'], 403);
+		}
         $token = $user->createToken('auth_token')->plainTextToken;
         return response()->json(['token' => $token]);
     }
@@ -83,5 +91,12 @@ class AuthController extends Controller
         $user->password = Hash::make($request->password);
         $user->save();
         return response()->json(['message' => 'CHANGED'], 200);
+    }
+	
+	public function deleteMyAccount(Request $request)
+    {
+        $user = $request->user();
+		$user->delete();
+		return response()->json(['message' => 'Ваш аккаунт успешно удален.'], 200);
     }
 }

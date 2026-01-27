@@ -13,6 +13,7 @@ use App\Models\BayananulTourApplication;
 use App\Models\TouristSpot;
 use App\Models\TouristSpotApplication;
 use Illuminate\Http\Request;
+use App\Models\ArrivalSchedule;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
@@ -101,6 +102,15 @@ class TouristSpotController extends Controller
     public function apply(TouristSpotApplicationRequest $request)
     {
         $data = $request->validated();
+        $scheduleId = $data['schedule_id'];
+        $schedule = ArrivalSchedule::find($scheduleId);
+        if (!$schedule) {
+            return response()->json(['message' => 'График не найден.'], 404);
+        }
+        $applicationsCount = TouristSpotApplication::where('schedule_id', $scheduleId)->count();
+        if ($applicationsCount >= $schedule->number_of_rooms) {
+            return response()->json(['message' => 'Нет доступных номеров.'], 400);
+        }    
         $data['user_id'] = auth()->id();
         $application = TouristSpotApplication::create($data);
         if ($request->has('participants')) {

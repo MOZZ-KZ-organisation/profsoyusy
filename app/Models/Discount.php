@@ -10,28 +10,30 @@ use Illuminate\Support\Facades\Storage;
 class Discount extends Model
 {
     use HasFactory;
-    protected $fillable = [
-        'file_path'
-    ];
+    protected $fillable = ['type', 'title', 'file_path'];
+	public function getFiles(): array
+    {
+        $files = json_decode($this->file_path, true);
+        return is_array($files) ? $files : [];
+    }
+
     public function getFormattedDateAttribute()
     {
         Carbon::setLocale('ru');
         return $this->created_at->translatedFormat('F, Y');
     }
     
-    public function getFileSize()
+    public function getFileSize($filePath = null): string
     {
-        $files = json_decode($this->file_path, true);
-        if (!is_array($files) || empty($files)) {
+        if (!$filePath) {
+            $files = $this->getFiles();
+            $filePath = $files[0]['download_link'] ?? null;
+        }
+
+        if (!$filePath || !Storage::disk('public')->exists($filePath)) {
             return "Unknown size";
         }
-        $filePath = $files[0]['download_link'] ?? null;
-        if (!$filePath) {
-            return "Invalid file data";
-        }
-        if (!Storage::disk('public')->exists($filePath)) {
-            return "File not found";
-        }
+
         $sizeInBytes = Storage::disk('public')->size($filePath);
         return number_format($sizeInBytes / 1024, 2) . ' KB';
     }
