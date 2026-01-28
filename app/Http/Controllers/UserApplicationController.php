@@ -37,7 +37,7 @@ class UserApplicationController extends Controller
                 $allApplications[] = [
                     'id' => $app->id,
                     'type' => $key,
-                    'title' => "Заявка на {$this->typeLabels[$key]} ID:{$app->id}>",
+                    'title' => "Заявка на {$this->typeLabels[$key]} ID:{$app->id}",
                     'created_at' => $app->created_at->toDateString(),
                     'status' => $app->status_label,
                 ];
