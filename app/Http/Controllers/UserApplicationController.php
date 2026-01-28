@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Resources\BayanulTourApplicationResource;
-use App\Http\Resources\ChildVacationApplicationResource;
-use App\Http\Resources\SanatoriumApplicationResource;
-use App\Http\Resources\SportApplicationResource;
-use App\Http\Resources\TouristSpotApplicationResource;
+use App\Http\Resources\BayanulTourApplicationHistoryResource;
+use App\Http\Resources\ChildVacationApplicationHistoryResource;
+use App\Http\Resources\SanatoriumApplicationHistoryResource;
+use App\Http\Resources\SportApplicationHistoryResource;
+use App\Http\Resources\TouristSpotApplicationHistoryResource;
 use App\Models\BayananulTourApplication;
 use App\Models\ChildVacationApplication;
 use App\Models\SanatoriumApplication;
@@ -31,14 +31,6 @@ class UserApplicationController extends Controller
         'child_vacation' => 'отдых для детей',
     ];
 
-    protected $resources = [
-        'sport' => SportApplicationResource::class,
-        'sanatorium' => SanatoriumApplicationResource::class,
-        'tourist_spot' => TouristSpotApplicationResource::class,
-        'bayananul_tour' => BayanulTourApplicationResource::class,
-        'child_vacation' => ChildVacationApplicationResource::class,
-    ];
-
     public function index()
     {
         $user = auth()->user();
@@ -60,17 +52,23 @@ class UserApplicationController extends Controller
         return response()->json($allApplications);
     }
 
-    public function show($type, $id)
+    protected array $historyResources = [
+        'sport' => SportApplicationHistoryResource::class,
+        'sanatorium' => SanatoriumApplicationHistoryResource::class,
+        'tourist_spot' => TouristSpotApplicationHistoryResource::class,
+        'bayananul_tour' => BayanulTourApplicationHistoryResource::class,
+        'child_vacation' => ChildVacationApplicationHistoryResource::class,
+    ];
+
+    public function show(string $type, int $id)
     {
-        if (!isset($this->types[$type])) {
+        if (!isset($this->types[$type], $this->historyResources[$type])) {
             return response()->json(['message' => 'Тип заявки не найден'], 404);
         }
         $modelClass = $this->types[$type];
-        $resourceClass = $this->resources[$type] ?? null;
-        if (!$resourceClass) {
-            return response()->json(['message' => 'Resource не найден'], 500);
-        }
-        $application = $modelClass::where('id', $id)
+        $resourceClass = $this->historyResources[$type];
+        $application = $modelClass::query()
+            ->where('id', $id)
             ->where('user_id', auth()->id())->first();
         if (!$application) {
             return response()->json(['message' => 'Заявка не найдена'], 404);
