@@ -2,6 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\BayanulTourApplicationResource;
+use App\Http\Resources\ChildVacationApplicationResource;
+use App\Http\Resources\SanatoriumApplicationResource;
+use App\Http\Resources\SportApplicationResource;
+use App\Http\Resources\TouristSpotApplicationResource;
 use App\Models\BayananulTourApplication;
 use App\Models\ChildVacationApplication;
 use App\Models\SanatoriumApplication;
@@ -24,6 +29,14 @@ class UserApplicationController extends Controller
         'tourist_spot' => 'отдых',
         'bayananul_tour' => 'тур. базы Баянаул',
         'child_vacation' => 'отдых для детей',
+    ];
+
+    protected $resources = [
+        'sport' => SportApplicationResource::class,
+        'sanatorium' => SanatoriumApplicationResource::class,
+        'tourist_spot' => TouristSpotApplicationResource::class,
+        'bayananul_tour' => BayanulTourApplicationResource::class,
+        'child_vacation' => ChildVacationApplicationResource::class,
     ];
 
     public function index()
@@ -53,14 +66,14 @@ class UserApplicationController extends Controller
             return response()->json(['message' => 'Тип заявки не найден'], 404);
         }
         $modelClass = $this->types[$type];
+        $resourceClass = $this->resources[$type] ?? null;
+        if (!$resourceClass) {
+            return response()->json(['message' => 'Resource не найден'], 500);
+        }
         $application = $modelClass::where('id', $id)
             ->where('user_id', auth()->id())->first();
         if (!$application) {
             return response()->json(['message' => 'Заявка не найдена'], 404);
-        }
-        $resourceClass = $modelClass . 'Resource';
-        if (!class_exists($resourceClass)) {
-            return response()->json(['message' => 'Resource не найден'], 500);
         }
         return new $resourceClass($application);
     }
