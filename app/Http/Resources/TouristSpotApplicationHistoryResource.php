@@ -16,6 +16,10 @@ class TouristSpotApplicationHistoryResource extends BaseApplicationResource
     {
         return [
             $this->field('Туристическая база', $this->touristSpot->name),
+            $this->field(
+                'Дата заезда',
+                optional($this->schedule)->arrival_date?->toDateString()
+            ),
             $this->field('Сотрудник', $this->employee),
             $this->field('Самостоятельный проезд', $this->is_self_transport ? 'Да' : 'Нет'),
             $this->field('Скидка', $this->discount),
