@@ -9,7 +9,7 @@ class BayanulTourApplicationHistoryResource extends BaseApplicationResource
 {
     protected function title(): string
     {
-        return "Заявка на тур. базы Баянаул ID:{$this->id}";
+        return "Заявка на тур. базы Баянаул";
     }
 
     protected function fields(): array

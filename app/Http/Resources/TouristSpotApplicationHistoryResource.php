@@ -9,7 +9,7 @@ class TouristSpotApplicationHistoryResource extends BaseApplicationResource
 {
     protected function title(): string
     {
-        return "Заявка на отдых ID:{$this->id}";
+        return "Заявка на отдых";
     }
 
     protected function fields(): array

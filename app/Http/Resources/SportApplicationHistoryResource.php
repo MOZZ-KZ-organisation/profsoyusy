@@ -9,7 +9,7 @@ class SportApplicationHistoryResource extends BaseApplicationResource
 {
     protected function title(): string
     {
-        return "Заявка на спорт ID:{$this->id}";
+        return "Заявка на спорт";
     }
 
     protected function fields(): array

@@ -6,7 +6,7 @@ class ChildVacationApplicationHistoryResource extends BaseApplicationResource
 {
     protected function title(): string
     {
-        return "Заявка на отдых для детей ID:{$this->id}";
+        return "Заявка на отдых для детей";
     }
 
     protected function fields(): array

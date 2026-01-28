@@ -9,7 +9,7 @@ class SanatoriumApplicationHistoryResource extends BaseApplicationResource
 {
     protected function title(): string
     {
-        return "Заявка на санаторно-курортное лечение ID:{$this->id}";
+        return "Заявка на санаторно-курортное лечение";
     }
 
     protected function fields(): array
