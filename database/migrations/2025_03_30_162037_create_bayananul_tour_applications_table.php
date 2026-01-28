@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('room_class');
             $table->integer('people_for_meals');
             $table->enum('transportation', ['own', 'bus']);
+            $table->string('status')->default('sent');
             $table->timestamps();
         });        
     }

@@ -20,7 +20,9 @@ class ChildVacationApplicationResource extends JsonResource
             'desired_month' => $this->desired_month,
             'chronic_diseases_details' => $this->chronic_diseases_details,
             'supervising_doctor' => $this->supervising_doctor,
-            'important_notes' => $this->important_notes
+            'important_notes' => $this->important_notes,
+            'status' => $this->status_label,
+            'created_at' => $this->created_at->toDateString(),
         ];
     }
 }

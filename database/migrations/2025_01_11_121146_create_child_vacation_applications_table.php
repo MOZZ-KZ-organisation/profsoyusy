@@ -20,6 +20,7 @@ return new class extends Migration
             $table->text('chronic_diseases_details');
             $table->string('supervising_doctor');
             $table->text('important_notes')->nullable();
+            $table->string('status')->default('sent');
             $table->timestamps();
         });
     }

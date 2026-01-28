@@ -18,6 +18,8 @@ class BayanulTourApplicationResource extends JsonResource
             'room_class' => $this->room_class,
             'people_for_meals' => $this->people_for_meals,
             'transportation' => $this->transportation,
+            'status' => $this->status_label,
+            'created_at' => $this->created_at->toDateString(),
         ];
     }
 }

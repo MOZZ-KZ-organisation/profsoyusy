@@ -18,6 +18,7 @@ use App\Http\Controllers\StoryController;
 use App\Http\Controllers\SubdivisionController;
 use App\Http\Controllers\SurveyController;
 use App\Http\Controllers\TouristSpotController;
+use App\Http\Controllers\UserApplicationController;
 use App\Http\Controllers\UserController;
 use App\Http\Middleware\AdminMiddleware;
 
@@ -87,6 +88,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/survey-results', [SurveyController::class, 'storeResult']);
     Route::get('/documents', [DocumentController::class, 'index']); 
     Route::get('/discounts', [DiscountController::class, 'index']); 
+    Route::get('applications', [UserApplicationController::class, 'index']);
+    Route::get('applications/{type}/{id}', [UserApplicationController::class, 'show']);
     
     Route::middleware([AdminMiddleware::class])->group(function() {
         Route::post('/stories', [StoryController::class, 'store']);

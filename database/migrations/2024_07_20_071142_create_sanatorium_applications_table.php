@@ -17,6 +17,7 @@ return new class extends Migration
             $table->integer('days')->default(7); 
             $table->string('diagnosis');   
             $table->unsignedBigInteger('sanatorium_id');     
+            $table->string('status')->default('sent');
             $table->timestamps();
         });
     }

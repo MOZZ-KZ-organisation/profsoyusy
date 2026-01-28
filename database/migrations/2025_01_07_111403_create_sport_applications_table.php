@@ -21,6 +21,7 @@ return new class extends Migration
             $table->integer('months_experience')->nullable();
             $table->integer('start_age')->nullable(); 
             $table->string('achievements')->nullable();
+            $table->string('status')->default('sent');
             $table->timestamps();
         });
     }

@@ -8,6 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class SportApplication extends Model
 {
     use HasFactory;
+    const STATUS_SENT = 'sent';
+    const STATUS_IN_REVIEW = 'in_review';
+    const STATUS_COMPLETED = 'completed';
     protected $fillable = [
         'user_id',
         'subdivision_id',
@@ -20,6 +23,7 @@ class SportApplication extends Model
         'months_experience',
         'start_age',
         'achievements',
+        'status',
     ];
 
     public function user()
@@ -35,5 +39,14 @@ class SportApplication extends Model
     public function sportType()
     {
         return $this->belongsTo(SportType::class);
+    }
+
+    public function getStatusLabelAttribute(): string
+    {
+        return match ($this->attributes['status'] ?? null) {
+            self::STATUS_SENT => 'Обращение отправлено',
+            self::STATUS_IN_REVIEW => 'На рассмотрении',
+            self::STATUS_COMPLETED => 'Завершено',
+        };
     }
 }

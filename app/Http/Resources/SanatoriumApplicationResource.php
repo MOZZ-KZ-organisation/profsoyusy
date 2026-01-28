@@ -25,7 +25,9 @@ class SanatoriumApplicationResource extends JsonResource
             'planned_date' => $this->planned_date,
             'days' => $this->days,
             'diagnosis' => $this->diagnosis,
-            'sanatorium' => new SanatoriumResource($this->sanatorium)
+            'sanatorium' => new SanatoriumResource($this->sanatorium),
+            'status' => $this->status_label,
+            'created_at' => $this->created_at->toDateString(),
         ];
     }
 }

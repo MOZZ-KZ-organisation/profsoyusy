@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('employee');
             $table->boolean('is_self_transport');
             $table->integer('discount')->nullable();
+            $table->string('status')->default('sent');
             $table->timestamps();
         });
     }

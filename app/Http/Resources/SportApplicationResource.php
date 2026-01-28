@@ -30,6 +30,8 @@ class SportApplicationResource extends JsonResource
             'experience' => "{$this->years_experience} год(-а)/лет {$this->months_experience} месяцев",
             'start_age' => $this->start_age,
             'achievements' => $this->achievements,
+            'status' => $this->status_label,
+            'created_at' => $this->created_at->toDateString(),
         ];
     }
 }
