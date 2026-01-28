@@ -52,7 +52,8 @@ class TouristSpotApplication extends Model
         return match ($this->attributes['status'] ?? null) {
             self::STATUS_SENT => 'Обращение отправлено',
             self::STATUS_IN_REVIEW => 'На рассмотрении',
-            self::STATUS_COMPLETED => 'Завершено'
+            self::STATUS_COMPLETED => 'Завершено',
+            default => 'Обращение отправлено',
         };
     }
 }

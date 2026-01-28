@@ -47,6 +47,7 @@ class SportApplication extends Model
             self::STATUS_SENT => 'Обращение отправлено',
             self::STATUS_IN_REVIEW => 'На рассмотрении',
             self::STATUS_COMPLETED => 'Завершено',
+            default => 'Обращение отправлено',
         };
     }
 }
