@@ -35,6 +35,7 @@ Route::get('/stories/{story}', [StoryController::class, 'show']);
 Route::get('subdivisions', [SubdivisionController::class, 'index']);
 Route::get('/documents/{document}/download', [DocumentController::class, 'download']); 
 Route::get('/discounts/{discount}/download', [DiscountController::class, 'download']); 
+Route::get('/appeals/targets', [AppealController::class, 'targets']);
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/reset-password', [AuthController::class, 'resetPassword']);
@@ -74,7 +75,6 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/appeals', [AppealController::class, 'index']); 
     Route::post('/appeals', [AppealController::class, 'store']);
-    Route::get('/appeals/targets', [AppealController::class, 'targets']);
     Route::get('/appeals/{appeal}', [AppealController::class, 'show']);
 
     Route::get('/notifications', [NotificationController::class, 'index']);
