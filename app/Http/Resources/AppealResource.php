@@ -12,7 +12,7 @@ class AppealResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'user' => new UserResource($this->user),
+            // 'user' => new UserResource($this->user),
             'target_label' => Appeal::targets()[$this->target] ?? null,
             'message' => $this->message,
             'response' => $this->response,
