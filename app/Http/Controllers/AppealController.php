@@ -14,7 +14,7 @@ class AppealController extends Controller
 {
     public function index()
     {
-        $appeals = Appeal::with(['user', 'subdivision'])->latest()->get();
+        $appeals = Appeal::with(['user'])->latest()->get();
         return AppealResource::collection($appeals);
     }
 
@@ -27,7 +27,7 @@ class AppealController extends Controller
     {
         $appeal = Appeal::create([
             'user_id' => $request->user()->id,
-            'subdivision_id' => $request->validated('subdivision_id'),
+            'target' => $request->validated('target'),
             'message' => $request->validated('message'),
         ]);
         return new AppealResource($appeal);

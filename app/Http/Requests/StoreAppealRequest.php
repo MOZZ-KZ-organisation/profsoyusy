@@ -14,7 +14,7 @@ class StoreAppealRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'subdivision_id' => 'required|exists:subdivisions,id',
+            'target' => 'required|integer|between:1,4',
             'message' => 'required|string|max:5000',
         ];
     }

@@ -10,21 +10,31 @@ class Appeal extends Model
     use HasFactory;
     protected $fillable = [
         'user_id',
-        'subdivision_id',
         'message',
         'response',
+        'target',
     ];
+
+    const TARGET_1 = 1;
+    const TARGET_2 = 2;
+    const TARGET_3 = 3;
+    const TARGET_4 = 4;
+
+    public static function targets()
+    {
+        return [
+            self::TARGET_1 => 'Вариант 1',
+            self::TARGET_2 => 'Вариант 2',
+            self::TARGET_3 => 'Вариант 3',
+            self::TARGET_4 => 'Вариант 4',
+        ];
+    }
 
     public function user()
     {
         return $this->belongsTo(User::class);
     }
 
-    public function subdivision()
-    {
-        return $this->belongsTo(Subdivision::class);
-    }
-    
     public static function boot()
     {
         parent::boot();

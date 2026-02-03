@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Appeal;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -12,7 +13,7 @@ class AppealResource extends JsonResource
         return [
             'id' => $this->id,
             'user' => new UserResource($this->user),
-            'subdivision' => $this->subdivision->name,
+            'target_label' => Appeal::targets()[$this->target] ?? null,
             'message' => $this->message,
             'response' => $this->response,
             'created_at' => $this->created_at->toDateTimeString(),
