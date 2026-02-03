@@ -23,10 +23,10 @@ class Appeal extends Model
     public static function targets()
     {
         return [
-            self::TARGET_1 => 'Вариант 1',
-            self::TARGET_2 => 'Вариант 2',
-            self::TARGET_3 => 'Вариант 3',
-            self::TARGET_4 => 'Вариант 4',
+            self::TARGET_1 => 'Председатель Профсоюза',
+            self::TARGET_2 => 'Бухгалтер',
+            self::TARGET_3 => 'Организатор по спорту',
+            self::TARGET_4 => 'Специалист',
         ];
     }
 
