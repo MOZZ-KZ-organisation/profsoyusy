@@ -14,7 +14,9 @@ class AppealController extends Controller
 {
     public function index()
     {
-        $appeals = Appeal::with(['user'])->latest()->get();
+        $appeals = Appeal::with('user')
+            ->where('user_id', auth()->id())
+            ->latest()->get();
         return AppealResource::collection($appeals);
     }
 
@@ -31,6 +33,13 @@ class AppealController extends Controller
             'message' => $request->validated('message'),
         ]);
         return new AppealResource($appeal);
+    }
+
+    public function targets()
+    {
+        return response()->json([
+            'targets' => Appeal::targets()
+        ]);
     }
 
     public function respond(StoreResponseRequest $request, Appeal $appeal)

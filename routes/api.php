@@ -72,7 +72,9 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/user/applications', [UserController::class, 'applications']);
 
+    Route::get('/appeals', [AppealController::class, 'index']); 
     Route::post('/appeals', [AppealController::class, 'store']);
+    Route::get('/appeals/targets', [AppealController::class, 'targets']);
     Route::get('/appeals/{appeal}', [AppealController::class, 'show']);
 
     Route::get('/notifications', [NotificationController::class, 'index']);
@@ -128,7 +130,6 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('subdivisions/{subdivision}', [SubdivisionController::class, 'destroy']);
         
         Route::prefix('appeals')->group(function () {
-            Route::get('/', [AppealController::class, 'index']); 
             Route::post('/{appeal}/respond', [AppealController::class, 'respond']);
         });
         Route::post('/notifications', [NotificationController::class, 'store']);
