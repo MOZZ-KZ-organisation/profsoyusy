@@ -27,19 +27,8 @@
                 <input type="checkbox" @if ($showSoftDeleted) checked @endif id="show_soft_deletes" data-toggle="toggle" data-on="{{ __('voyager::bread.soft_deletes_off') }}" data-off="{{ __('voyager::bread.soft_deletes_on') }}">
             @endif
         @endcan
-        <form method="GET" class="m-0" style="margin-top: 10px; display: flex; align-items: center; gap: 10px;">
-            <select name="target"
-                    class="form-control"
-                    style="min-width:200px; 
-                        padding: 8px 12px; 
-                        font-weight: bold; 
-                        font-size: 14px; 
-                        color: #fff; 
-                        background: linear-gradient(45deg, #ff416c, #ff4b2b); 
-                        border: 2px solid #ff4b2b; 
-                        border-radius: 8px; 
-                        transition: all 0.3s ease;"
-                    onchange="this.form.submit()">
+        <form method="GET" class="filter-form" style="margin-top: 10px; display: flex; align-items: center; gap: 10px;">
+            <select name="target" class="custom-select" onchange="this.form.submit()">
                 <option value="">Все обращения</option>
                 @foreach(\App\Models\Appeal::targets() as $id => $name)
                     <option value="{{ $id }}" @selected(request('target') == $id)>
@@ -52,6 +41,43 @@
                 <input type="hidden" name="{{ $key }}" value="{{ $value }}">
             @endforeach
         </form>
+
+        <style>
+        /* Основной контейнер и селект */
+        .custom-select {
+            min-width: 220px;
+            padding: 10px 14px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        /* Hover эффект */
+        .custom-select:hover {
+            background: linear-gradient(135deg, #2575fc, #6a11cb);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Active/Focus эффект */
+        .custom-select:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(37,117,252,0.5);
+        }
+
+        /* Стиль опций внутри селекта */
+        .custom-select option {
+            color: #333;
+            font-weight: 500;
+        }
+        </style>
+
         @foreach($actions as $action)
             @if (method_exists($action, 'massAction'))
                 @include('voyager::bread.partials.actions', ['action' => $action, 'data' => null])
