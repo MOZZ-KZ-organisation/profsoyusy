@@ -14,8 +14,6 @@ class Appeal extends Model
         'response',
         'target',
     ];
-    
-    protected $appends = ['target_label'];
 
     const TARGET_1 = 1;
     const TARGET_2 = 2;
@@ -36,7 +34,14 @@ class Appeal extends Model
     {
         return self::targets()[$this->target] ?? null;
     }
-    
+
+    public function scopeFilterByTarget($query)
+    {
+        if (request()->filled('target')) {
+            $query->where('target', request('target'));
+        }
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class);
