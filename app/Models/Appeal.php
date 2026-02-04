@@ -30,6 +30,16 @@ class Appeal extends Model
         ];
     }
 
+    public function getTargetLabelAttribute()
+    {
+        return [
+            1 => 'Вариант 1',
+            2 => 'Вариант 2',
+            3 => 'Вариант 3',
+            4 => 'Вариант 4',
+        ][$this->target] ?? $this->target;
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class);
