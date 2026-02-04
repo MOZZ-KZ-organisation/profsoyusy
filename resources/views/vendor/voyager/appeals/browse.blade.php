@@ -50,7 +50,7 @@
             font-size: 15px;
             font-weight: 600;
             color: #fff;
-            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            background: linear-gradient(135deg, #cb11a0, #fc2525);
             border: none;
             border-radius: 8px;
             cursor: pointer;
@@ -60,7 +60,7 @@
 
         /* Hover эффект */
         .custom-select:hover {
-            background: linear-gradient(135deg, #2575fc, #6a11cb);
+            background: linear-gradient(135deg, #b71090, #d62020);
             transform: translateY(-2px);
             box-shadow: 0 6px 15px rgba(0,0,0,0.2);
         }
