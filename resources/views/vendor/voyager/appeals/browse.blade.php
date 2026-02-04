@@ -27,10 +27,18 @@
                 <input type="checkbox" @if ($showSoftDeleted) checked @endif id="show_soft_deletes" data-toggle="toggle" data-on="{{ __('voyager::bread.soft_deletes_off') }}" data-off="{{ __('voyager::bread.soft_deletes_on') }}">
             @endif
         @endcan
-        <form method="GET" class="m-0">
+        <form method="GET" class="m-0" style="margin-top: 10px; display: flex; align-items: center; gap: 10px;">
             <select name="target"
                     class="form-control"
-                    style="min-width:200px"
+                    style="min-width:200px; 
+                        padding: 8px 12px; 
+                        font-weight: bold; 
+                        font-size: 14px; 
+                        color: #fff; 
+                        background: linear-gradient(45deg, #ff416c, #ff4b2b); 
+                        border: 2px solid #ff4b2b; 
+                        border-radius: 8px; 
+                        transition: all 0.3s ease;"
                     onchange="this.form.submit()">
                 <option value="">Все обращения</option>
                 @foreach(\App\Models\Appeal::targets() as $id => $name)
