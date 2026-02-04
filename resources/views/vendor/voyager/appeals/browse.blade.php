@@ -16,7 +16,25 @@
             </a>
         @endcan
         @can('delete', app($dataType->model_name))
-            @include('voyager::partials.bulk-delete')
+            <div class="d-flex align-items-center" style="gap:10px;">
+                @include('voyager::partials.bulk-delete')
+                <form method="GET" class="m-0">
+                    <select name="target"
+                            class="form-control"
+                            style="min-width:220px"
+                            onchange="this.form.submit()">
+                        <option value="">Все обращения</option>
+                        @foreach(\App\Models\Appeal::targets() as $id => $name)
+                            <option value="{{ $id }}" @selected(request('target') == $id)>
+                                {{ $name }}
+                            </option>
+                        @endforeach
+                    </select>
+                    @foreach(request()->except('target') as $key => $value)
+                        <input type="hidden" name="{{ $key }}" value="{{ $value }}">
+                    @endforeach
+                </form>
+            </div>
         @endcan
         @can('edit', app($dataType->model_name))
             @if(!empty($dataType->order_column) && !empty($dataType->order_display_column))
@@ -41,22 +59,6 @@
                 @include('voyager::bread.partials.actions', ['action' => $action, 'data' => null])
             @endif
         @endforeach
-        <form method="GET" class="d-flex align-items-center" style="margin:0;">
-            <select name="target"
-                    class="form-control"
-                    style="min-width:260px"
-                    onchange="this.form.submit()">
-                <option value="">Все обращения</option>
-                @foreach(\App\Models\Appeal::targets() as $id => $name)
-                    <option value="{{ $id }}" @selected(request('target') == $id)>
-                        {{ $name }}
-                    </option>
-                @endforeach
-            </select>
-            @foreach(request()->except('target') as $key => $value)
-                <input type="hidden" name="{{ $key }}" value="{{ $value }}">
-            @endforeach
-        </form>
         @include('voyager::multilingual.language-selector')
     </div>
 </div>
