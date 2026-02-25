@@ -119,22 +119,32 @@ class TouristSpotController extends Controller
         return new TouristSpotApplicationResource($application->load('participants'));
     }
 
-    public function applications()
+    public function applications(Request $request)
     {
-        $applications = TouristSpotApplication::with('user', 'touristSpot', 'participants', 'subdivision', 'schedule')->get();
+        $applications = TouristSpotApplication::with([
+            'touristSpot',
+            'participants',
+            'subdivision',
+            'schedule'
+        ])->where('user_id', $request->user()->id)->latest()->get();
         return TouristSpotApplicationResource::collection($applications);
     }
 
-    public function showApplication(TouristSpotApplication $application)
+    public function showApplication(Request $request, TouristSpotApplication $application)
     {
+        if ($application->user_id !== $request->user()->id) {
+            return response()->json(['message' => 'FORBIDDEN'], 403);
+        }
+        $application->load([
+            'touristSpot','participants',
+            'subdivision', 'schedule']);
         return new TouristSpotApplicationResource($application);
     }
 
-    public function destroyApplication($id)
+    public function destroyApplication(Request $request, TouristSpotApplication $application)
     {
-        $application = TouristSpotApplication::find($id);
-        if (is_null($application)) {
-            return response()->json(['message' => 'NOT_FOUND'], 404);
+        if ($application->user_id !== $request->user()->id) {
+            return response()->json(['message' => 'FORBIDDEN'], 403);
         }
         $application->delete();
         return response()->json(['message' => 'DELETED'], 200);

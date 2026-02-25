@@ -60,6 +60,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/tourist-spots/apply-bayanaul', [TouristSpotController::class, 'applyBayananul']);
     Route::get('/tour-bases-bayanaul', [TouristSpotController::class, 'getBayanulBases']);
 
+    Route::get('/tourist-spot-applications', [TouristSpotController::class, 'applications'])->name('tour.applications');
+    Route::get('/tourist-spot-applications/{application}', [TouristSpotController::class, 'showApplication']);
+    Route::delete('/tourist-spot-applications/{id}', [TouristSpotController::class, 'destroyApplication']);
+
     Route::get('/news', [NewsController::class, 'getNews']);
     Route::get('/news/{id}', [NewsController::class, 'show'])->name('news.show');
     Route::post('news/{id}/like', [NewsController::class, 'like'])->name('news.like');
@@ -116,9 +120,6 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/tourist-spots', [TouristSpotController::class, 'store']);
         Route::put('/tourist-spots/{id}', [TouristSpotController::class, 'update']);
         Route::delete('/tourist-spots/{id}', [TouristSpotController::class, 'destroy']);
-        Route::get('/tourist-spot-applications', [TouristSpotController::class, 'applications'])->name('tour.applications');
-        Route::get('/tourist-spot-applications/{application}', [TouristSpotController::class, 'showApplication']);
-        Route::delete('/tourist-spot-applications/{id}', [TouristSpotController::class, 'destroyApplication']);
 
         Route::get('/admin/news', [NewsController::class, 'index']);
         Route::post('/news', [NewsController::class, 'store']);
