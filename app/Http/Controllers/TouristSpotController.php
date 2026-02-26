@@ -132,7 +132,7 @@ class TouristSpotController extends Controller
 
     public function showApplication(Request $request, TouristSpotApplication $application)
     {
-        if ($application->user_id !== $request->user()->id) {
+        if ($application->user_id != $request->user()->id) {
             return response()->json(['message' => 'FORBIDDEN'], 403);
         }
         $application->load([
