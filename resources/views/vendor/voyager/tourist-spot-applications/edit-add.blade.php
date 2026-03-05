@@ -40,8 +40,8 @@
 
             </div>
 
-            <form method="POST"
-                action="{{ url('admin/tourist-spot-applications/'.$dataTypeContent->id) }}">
+            <form id="statusForm" method="POST"
+                action="{{ route('voyager.' . $dataType->slug . '.update', $dataTypeContent->id) }}">
 
                 @csrf
                 @method("PUT")
@@ -89,7 +89,7 @@ function setStatus(status){
     document.getElementById('statusInput').value = status;
     document.getElementById('commentInput').value = comment;
 
-    document.forms[0].submit();
+    document.getElementById('statusForm').submit();
 }
 
 </script>
