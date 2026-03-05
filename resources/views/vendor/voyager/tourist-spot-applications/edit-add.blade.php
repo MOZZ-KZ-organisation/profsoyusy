@@ -14,13 +14,35 @@
 
         <div class="panel-body">
 
-            <div style="margin-bottom:20px;">
-                <strong>Пользователь:</strong> {{ $dataTypeContent->user->name ?? '' }} <br>
-                <strong>Место отдыха:</strong> {{ $dataTypeContent->touristSpot->name ?? '' }} <br>
-                <strong>Дата заезда:</strong> {{ $dataTypeContent->schedule->date ?? '' }}
+            <div style="margin-bottom:25px; font-size:16px;">
+
+                <p><strong>Пользователь:</strong>
+                    {{ $dataTypeContent->user->name ?? '-' }}
+                </p>
+
+                <p><strong>Место отдыха:</strong>
+                    {{ $dataTypeContent->touristSpot->name ?? '-' }}
+                </p>
+
+                <p><strong>Дата заезда:</strong>
+                    {{ $dataTypeContent->schedule->arrival_date ?? '-' }}
+                    {{ $dataTypeContent->schedule->arrival_time ?? '' }}
+                </p>
+
+                <p><strong>Дата выезда:</strong>
+                    {{ $dataTypeContent->schedule->departure_date ?? '-' }}
+                    {{ $dataTypeContent->schedule->departure_time ?? '' }}
+                </p>
+
+                <p><strong>Количество номеров:</strong>
+                    {{ $dataTypeContent->schedule->number_of_rooms ?? '-' }}
+                </p>
+
             </div>
 
-            <form method="POST" action="{{ route('voyager.tourist-spot-applications.update', $dataTypeContent->id) }}">
+            <form method="POST"
+                  action="{{ route('voyager.tourist-spot-applications.update', $dataTypeContent->id) }}">
+
                 @csrf
                 @method("PUT")
 
