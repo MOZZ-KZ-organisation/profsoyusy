@@ -23,6 +23,7 @@ class TouristSpotApplicationHistoryResource extends BaseApplicationResource
             $this->field('Сотрудник', $this->employee),
             $this->field('Самостоятельный проезд', $this->is_self_transport ? 'Да' : 'Нет'),
             $this->field('Скидка', $this->discount),
+            $this->field('Комментарий', $this->response_comment),
         ];
     }
 }
