@@ -41,7 +41,7 @@
             </div>
 
             <form method="POST"
-                  action="{{ route('voyager.tourist-spot-applications.update', $dataTypeContent->id) }}">
+                action="{{ url('admin/tourist-spot-applications/'.$dataTypeContent->id) }}">
 
                 @csrf
                 @method("PUT")
