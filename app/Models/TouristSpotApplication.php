@@ -8,9 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class TouristSpotApplication extends Model
 {
     use HasFactory;
-    const STATUS_SENT = 'sent';
     const STATUS_IN_REVIEW = 'in_review';
     const STATUS_COMPLETED = 'completed';
+    const STATUS_REJECTED = 'rejected';
     protected $fillable = [
         'user_id',
         'subdivision_id',
@@ -20,6 +20,7 @@ class TouristSpotApplication extends Model
         'is_self_transport',
         'discount',
         'status',
+        'response_comment'
     ];
 
     public function user()
@@ -50,9 +51,9 @@ class TouristSpotApplication extends Model
     public function getStatusLabelAttribute(): string
     {
         return match ($this->attributes['status'] ?? null) {
-            self::STATUS_SENT => 'Обращение отправлено',
             self::STATUS_IN_REVIEW => 'На рассмотрении',
-            self::STATUS_COMPLETED => 'Завершено',
+            self::STATUS_COMPLETED => 'Забронировано',
+            self::STATUS_REJECTED => 'Отклонено',
             default => 'Обращение отправлено',
         };
     }
