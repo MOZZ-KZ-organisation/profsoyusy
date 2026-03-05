@@ -18,6 +18,7 @@ class TouristSpotApplicationResource extends JsonResource
             'is_self_transport' => $this->is_self_transport,
             'discount' => $this->discount,
             'status' => $this->status_label,
+            'comment' => $this->response_comment,
             'created_at' => $this->created_at->toDateString(),
             'participants' => ApplicationParticipantResource::collection($this->whenLoaded('participants')),
         ];
