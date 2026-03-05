@@ -41,13 +41,17 @@
             </div>
 
             <form id="statusForm" method="POST"
-                action="{{ route('voyager.' . $dataType->slug . '.update', $dataTypeContent->id) }}">
+                  action="{{ route('voyager.' . $dataType->slug . '.update', $dataTypeContent->id) }}">
 
                 @csrf
                 @method("PUT")
 
                 <input type="hidden" name="status" id="statusInput">
-                <input type="hidden" name="response_comment" id="commentInput">
+
+                <div class="form-group" style="margin-bottom:20px;">
+                    <label for="commentInput"><strong>Комментарий для пользователя:</strong></label>
+                    <textarea class="form-control" id="commentInput" name="response_comment" rows="4" placeholder="Введите комментарий…">{{ old('response_comment', $dataTypeContent->response_comment) }}</textarea>
+                </div>
 
                 <div style="display:flex; gap:20px;">
 
@@ -73,25 +77,10 @@
 </div>
 
 <script>
-
 function setStatus(status){
-
-    let comment = '';
-
-    if(status === 'completed'){
-        comment = 'Ваш номер (дом) забронирован. Вы должны явиться для оформления путевки за 10 дней до даты заезда в Профсоюз.';
-    }
-
-    if(status === 'rejected'){
-        comment = 'Ваша бронь не может быть предоставлена в связи с отсутствием свободных номеров (домов) на указанную дату. Пересмотрите дату либо свяжитесь с нами.';
-    }
-
     document.getElementById('statusInput').value = status;
-    document.getElementById('commentInput').value = comment;
-
     document.getElementById('statusForm').submit();
 }
-
 </script>
 
 @stop
