@@ -48,11 +48,11 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('sport-types', [SportTypeController::class, 'index']);
     Route::get('/sports', [SportController::class, 'index']);
+    Route::get('/sports/unread-count', [SportController::class, 'unreadCount']);
     Route::get('/sports/{id}', [SportController::class, 'show'])->name('sports.show');
     Route::post('sports/{id}/like', [SportController::class, 'like'])->name('sports.like');
     Route::post('sports/{id}/unlike', [SportController::class, 'unlike'])->name('sports.unlike');
     Route::post('/sports/apply', [SportController::class, 'apply']);
-    Route::get('/sports/unread-count', [SportController::class, 'unreadCount']);
 
     Route::get('/sanatoriums', [SanatoriumController::class, 'index']);
     Route::get('/sanatoriums/{id}', [SanatoriumController::class, 'show']);
