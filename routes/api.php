@@ -68,11 +68,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/tourist-spot-applications/{id}', [TouristSpotController::class, 'destroyApplication']);
 
     Route::get('/news', [NewsController::class, 'getNews']);
+    Route::get('/news/unread-count', [NewsController::class, 'unreadCount']);
     Route::get('/news/{id}', [NewsController::class, 'show'])->name('news.show');
     Route::post('news/{id}/like', [NewsController::class, 'like'])->name('news.like');
     Route::post('news/{id}/unlike', [NewsController::class, 'unlike'])->name('news.unlike');
     Route::get('tags', [NewsController::class, 'getTags']);
-    Route::get('/news/unread-count', [NewsController::class, 'unreadCount']);
 
     Route::get('/chats', [ChatController::class, 'index']);
     Route::post('/chats/start', [ChatController::class, 'startChat']);
