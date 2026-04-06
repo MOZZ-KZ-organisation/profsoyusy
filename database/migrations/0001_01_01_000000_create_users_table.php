@@ -15,6 +15,7 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->string('phone')->unique()->nullable();
             $table->string('password');
+            $table->string('device_token')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

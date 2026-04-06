@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\AuthorizedResetPasswordRequest;
+use App\Http\Requests\DeviceTokenRequest;
 use App\Http\Requests\LoginRequest;
 use App\Http\Requests\RegisterRequest;
 use App\Http\Requests\SendOtpRequest;
@@ -91,6 +92,13 @@ class AuthController extends Controller
         $user->password = Hash::make($request->password);
         $user->save();
         return response()->json(['message' => 'CHANGED'], 200);
+    }
+
+    public function saveDeviceToken(DeviceTokenRequest $request)
+    {
+        $user = auth()->user();
+        $user->update(['device_token' => $request->device_token]);
+        return response()->json(['message' => 'FCM token saved successfully']);
     }
 	
 	public function deleteMyAccount(Request $request)

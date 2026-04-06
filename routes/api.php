@@ -28,6 +28,8 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanc
 
 Route::post('/forgot-password', [AuthController::class, 'sendCode']);
 Route::post('/verify-otp', [AuthController::class, 'verifyCode']);
+Route::post('/device-token', [AuthController::class, 'saveDeviceToken'])
+    ->middleware('auth:sanctum');
 
 Route::post('/admin/login', [AdminController::class, 'login']);
 Route::get('/stories', [StoryController::class, 'index']);
