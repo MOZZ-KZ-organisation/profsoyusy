@@ -52,4 +52,9 @@ class News extends Model
             'views_count' => $this->views_count + 1
         ]);
     }
+
+    public function views()
+    {
+        return $this->belongsToMany(User::class, 'news_views')->withTimestamps();
+    }
 }

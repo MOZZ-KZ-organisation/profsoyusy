@@ -19,6 +19,7 @@ class NewsResource extends JsonResource
             'media_url' => $this->getMediaUrl(),
             'tags' => $this->getTags(),
             'published_at' => $this->published_at->toDateTimeString(),
+            'is_read' => (bool) ($this->is_read ?? false),
         ];
         if ($isShowRequest && $isNotAdmin) {
             $data['likes_count'] = $this->likes_count;

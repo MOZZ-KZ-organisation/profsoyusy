@@ -47,4 +47,9 @@ class User extends \TCG\Voyager\Models\User
     {
         return $this->hasMany(TouristSpotApplication::class);
     }
+
+    public function viewedNews()
+    {
+        return $this->belongsToMany(News::class, 'news_views')->withTimestamps();
+    }
 }
