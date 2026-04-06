@@ -30,4 +30,9 @@ class Sport extends Model
     {
         return $this->hasMany(SportApplication::class);
     }
+
+    public function views()
+    {
+        return $this->belongsToMany(User::class, 'sport_views')->withTimestamps();
+    }
 }

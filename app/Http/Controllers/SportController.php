@@ -14,9 +14,11 @@ use Illuminate\Support\Facades\Storage;
 
 class SportController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $sports = Sport::all();
+        $user = $request->user();
+        $sports = Sport::withExists(['views as is_read' => function ($q) use ($user) {
+            $q->where('user_id', $user->id);}])->latest()->get();
         return SportResource::collection($sports);
     }
 
@@ -26,8 +28,23 @@ class SportController extends Controller
         if (is_null($sport)) {
             return response()->json(['message' => 'NOT_FOUND'], 404);
         }
-        $sport->increment('views_count');
+        $user = auth()->user();
+        if (!$sport->views()->where('user_id', $user->id)->exists()) {
+            $sport->views()->attach($user->id);
+            $sport->increment('views_count');
+        }
         return new SportResource($sport);
+    }
+
+    public function unreadCount(Request $request)
+    {
+        $user = $request->user();
+        $count = Sport::whereDoesntHave('views', function ($q) use ($user) {
+            $q->where('user_id', $user->id);
+        })->count();
+        return response()->json([
+            'unread_count' => $count
+        ]);
     }
 
     public function store(SportRequest $request)

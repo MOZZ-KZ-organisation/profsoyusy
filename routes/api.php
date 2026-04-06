@@ -52,6 +52,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('sports/{id}/like', [SportController::class, 'like'])->name('sports.like');
     Route::post('sports/{id}/unlike', [SportController::class, 'unlike'])->name('sports.unlike');
     Route::post('/sports/apply', [SportController::class, 'apply']);
+    Route::get('/sports/unread-count', [SportController::class, 'unreadCount']);
 
     Route::get('/sanatoriums', [SanatoriumController::class, 'index']);
     Route::get('/sanatoriums/{id}', [SanatoriumController::class, 'show']);
