@@ -11,6 +11,7 @@ use App\Http\Controllers\DiscountController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\PushNotificationController;
 use App\Http\Controllers\SanatoriumController;
 use App\Http\Controllers\SportController;
 use App\Http\Controllers\SportTypeController;
@@ -83,9 +84,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/appeals', [AppealController::class, 'store']);
     Route::get('/appeals/{appeal}', [AppealController::class, 'show']);
 
-    Route::get('/notifications', [NotificationController::class, 'index']);
-    Route::get('/notifications/appeal-responses', [NotificationController::class, 'appealResponses']);
-    Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead']);
+    // Route::get('/notifications', [NotificationController::class, 'index']);
+    // Route::get('/notifications/appeal-responses', [NotificationController::class, 'appealResponses']);
+    // Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead']);
+    Route::get('/notifications', [PushNotificationController::class, 'index']);
 
     Route::get('/arrival-schedules', [ArrivalScheduleController::class, 'index']);
     Route::get('/arrival-schedules/{arrivalSchedule}', [ArrivalScheduleController::class, 'show']);
@@ -135,7 +137,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::prefix('appeals')->group(function () {
             Route::post('/{appeal}/respond', [AppealController::class, 'respond']);
         });
-        Route::post('/notifications', [NotificationController::class, 'store']);
+        // Route::post('/notifications', [NotificationController::class, 'store']);
         Route::post('/arrival-schedules', [ArrivalScheduleController::class, 'store']);
         Route::put('/arrival-schedules/{arrivalSchedule}', [ArrivalScheduleController::class, 'update']);
         Route::get('/child-vacation-applications', [ChildVacationApplicationController::class, 'index']);
