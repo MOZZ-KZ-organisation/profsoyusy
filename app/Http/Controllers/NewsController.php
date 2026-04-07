@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\NewsRequest;
 use App\Http\Resources\NewsResource;
 use App\Models\News;
+use App\Models\Sport;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -63,6 +64,20 @@ class NewsController extends Controller
             ->whereDoesntHave('views', function ($q) use ($user) {
                 $q->where('user_id', $user->id);})->count();
         return response()->json(['unread' => $count]);
+    }
+
+    public function unreadSummary(Request $request)
+    {
+        $user = $request->user();
+        $newsCount = News::published()
+            ->whereDoesntHave('views', function ($q) use ($user) {
+                $q->where('user_id', $user->id);})->count();
+        $sportsCount = Sport::whereDoesntHave('views', function ($q) use ($user) {
+            $q->where('user_id', $user->id);})->count();
+        return response()->json([
+            'news_unread' => $newsCount,
+            'sports_unread' => $sportsCount,
+        ]);
     }
 
     public function store(NewsRequest $request)

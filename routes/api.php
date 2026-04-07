@@ -48,7 +48,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('sport-types', [SportTypeController::class, 'index']);
     Route::get('/sports', [SportController::class, 'index']);
-    Route::get('/sports/unread-count', [SportController::class, 'unreadCount']);
+    // Route::get('/sports/unread-count', [SportController::class, 'unreadCount']);
     Route::get('/sports/{id}', [SportController::class, 'show'])->name('sports.show');
     Route::post('sports/{id}/like', [SportController::class, 'like'])->name('sports.like');
     Route::post('sports/{id}/unlike', [SportController::class, 'unlike'])->name('sports.unlike');
@@ -69,7 +69,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/tourist-spot-applications/{id}', [TouristSpotController::class, 'destroyApplication']);
 
     Route::get('/news', [NewsController::class, 'getNews']);
-    Route::get('/news/unread-count', [NewsController::class, 'unreadCount']);
+    Route::get('/unread-summary', [NewsController::class, 'unreadSummary']);
     Route::get('/news/{id}', [NewsController::class, 'show'])->name('news.show');
     Route::post('news/{id}/like', [NewsController::class, 'like'])->name('news.like');
     Route::post('news/{id}/unlike', [NewsController::class, 'unlike'])->name('news.unlike');
