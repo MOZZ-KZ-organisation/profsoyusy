@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Jobs\SendInstantPushNotificationJob;
 use App\Jobs\SendPushNotificationJob;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -42,11 +43,12 @@ class User extends \TCG\Voyager\Models\User
             if ($user->wasChanged('is_active') 
                 && $user->getOriginal('is_active') == false 
                 && $user->is_active) {
-                dispatch(new SendPushNotificationJob(
-                    new PushNotification([
-                        'title' => 'Аккаунт одобрен',
-                        'body'  => 'Ваш аккаунт успешно активирован',
-                    ]),
+                \Log::info('User approved → sending instant push', [
+                    'user_id' => $user->id
+                ]);
+                dispatch(new SendInstantPushNotificationJob(
+                    'Аккаунт одобрен',
+                    'Ваш аккаунт успешно активирован',
                     [$user->id]
                 ));
             }
