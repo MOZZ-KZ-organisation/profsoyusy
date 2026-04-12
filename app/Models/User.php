@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Jobs\SendPushNotificationJob;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -18,6 +19,7 @@ class User extends \TCG\Voyager\Models\User
         'password',
         'role_id',
         'device_token',
+        'is_active',
     ];
 
     protected $hidden = [
@@ -30,7 +32,25 @@ class User extends \TCG\Voyager\Models\User
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_active' => 'boolean',
         ];
+    }
+
+    protected static function booted()
+    {
+        static::updated(function ($user) {
+            if ($user->wasChanged('is_active') 
+                && $user->getOriginal('is_active') == false 
+                && $user->is_active) {
+                dispatch(new SendPushNotificationJob(
+                    new PushNotification([
+                        'title' => 'Аккаунт одобрен',
+                        'body'  => 'Ваш аккаунт успешно активирован',
+                    ]),
+                    [$user->id]
+                ));
+            }
+        });
     }
 
     public function sportApplications()
