@@ -43,9 +43,6 @@ class User extends \TCG\Voyager\Models\User
             if ($user->wasChanged('is_active') 
                 && $user->getOriginal('is_active') == false 
                 && $user->is_active) {
-                \Log::info('User approved → sending instant push', [
-                    'user_id' => $user->id
-                ]);
                 dispatch(new SendInstantPushNotificationJob(
                     'Аккаунт одобрен',
                     'Ваш аккаунт успешно активирован',

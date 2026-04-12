@@ -29,10 +29,6 @@ class SendInstantPushNotificationJob implements ShouldQueue
 
     public function handle(): void
     {
-        Log::info('Instant push job started', [
-            'user_ids' => $this->userIds
-        ]);
-
         $query = User::query()->whereNotNull('device_token');
 
         if (!empty($this->userIds)) {
@@ -40,10 +36,6 @@ class SendInstantPushNotificationJob implements ShouldQueue
         }
 
         $tokens = $query->pluck('device_token')->toArray();
-
-        Log::info('Tokens fetched', [
-            'count' => count($tokens)
-        ]);
 
         if (empty($tokens)) {
             Log::warning('No tokens found');
