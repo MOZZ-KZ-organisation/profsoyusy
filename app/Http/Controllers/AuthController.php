@@ -25,8 +25,9 @@ class AuthController extends Controller
         $data = $request->validated();
         $data['role_id'] = $data['role_id'] ?? 2; 
 		$data['is_active'] = false;
-        User::create($data);
-        return response()->json(['message' => 'Пользователь зарегистрирован. Дождитесь подтверждения администратора'], 201);
+        $user = User::create($data);
+        $token = $user->createToken('auth_token')->plainTextToken;
+        return response()->json(['token' => $token], 201);
     }
 
     public function login(LoginRequest $request)
