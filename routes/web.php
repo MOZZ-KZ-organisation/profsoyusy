@@ -22,3 +22,10 @@ Route::post('admin/application-participants/mass-delete', [
     'uses' => '\App\Http\Controllers\ApplicationParticipantController@massDelete',
     'as' => 'voyager.application-participants.massDelete'
 ]);
+
+Route::get('/child-safety', function () {
+    return response()->file(
+        resource_path('legal/child-safety.html'),
+        ['Content-Type' => 'text/html; charset=UTF-8']
+    );
+})->name('child-safety');
